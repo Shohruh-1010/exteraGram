@@ -22194,6 +22194,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     public void setChecked(boolean checked, boolean allChecked, boolean animated) {
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onMessageChecked(this, checked, allChecked, animated);
         if (!checked && animated && currentMessageObject != null && currentMessageObject.deletedByThanos) {
             return;
         }

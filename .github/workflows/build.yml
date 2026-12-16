@@ -30,11 +30,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK and CMake
-        run: sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"
+            - name: Install NDK and CMake
+        run: |
+          SDKMGR="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "ndk;29.0.14206865" "cmake;3.22.1"
 
       - name: Restore API_KEYS and Keystore
         env:

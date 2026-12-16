@@ -3423,6 +3423,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     }
 
     public void setChecked(boolean checked, boolean animated) {
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onDialogChecked(this, checked, animated);
         if (checkBox == null && !checked) {
             return;
         }

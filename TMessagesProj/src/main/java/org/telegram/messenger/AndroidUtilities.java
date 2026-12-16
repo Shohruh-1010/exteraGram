@@ -4299,6 +4299,11 @@ public class AndroidUtilities {
     }
 
     public static void openDocument(MessageObject message, Activity activity, BaseFragment parentFragment) {
+        if (message == null) { return; }
+        final MessageObject fObsMsg = message;
+        final Activity fObsAct = activity;
+        final BaseFragment fObsFrag = parentFragment;
+        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptDocumentOpen(fObsMsg, fObsAct, () -> openDocument(fObsMsg, fObsAct, fObsFrag))) { return; }
         if (message == null) {
             return;
         }

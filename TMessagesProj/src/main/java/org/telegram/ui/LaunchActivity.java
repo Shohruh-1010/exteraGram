@@ -9847,4 +9847,23 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             return AndroidUtilities.fixedDispatchApplyWindowInsets(insets, this);
         }
     }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+        if (ev != null) {
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onActivityTouch(this, ev);
+        }
+        return super.dispatchTouchEvent(ev);
+    }
+
+    @Override
+    public void startActivityForResult(android.content.Intent intent, int requestCode, android.os.Bundle options) {
+        final android.content.Intent fObsIntent = intent;
+        final int fObsReq = requestCode;
+        final android.os.Bundle fObsOpts = options;
+        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptStartActivity(this, fObsIntent, () -> super.startActivityForResult(fObsIntent, fObsReq, fObsOpts))) {
+            return;
+        }
+        super.startActivityForResult(intent, requestCode, options);
+    }
 }

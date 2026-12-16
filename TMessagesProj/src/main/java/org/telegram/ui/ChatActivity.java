@@ -14193,6 +14193,11 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public void shareMyContact(int type, MessageObject messageObject) {
+        final int fObsType = type;
+        final MessageObject fObsMsgObj = messageObject;
+        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptShareMyContact(getParentActivity(), () -> shareMyContact(fObsType, fObsMsgObj))) {
+            return;
+        }
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
         builder.setTitle(LocaleController.getString(R.string.ShareYouPhoneNumberTitle));
         if (currentUser != null) {

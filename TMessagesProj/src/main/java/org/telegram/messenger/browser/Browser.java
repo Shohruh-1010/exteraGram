@@ -366,6 +366,11 @@ public class Browser {
     }
 
     public static void openUrl(final Context context, Uri uri, boolean _allowCustom, boolean tryTelegraph, boolean forceNotInternalForApps, Progress inCaseLoading, String browser, boolean allowIntent, boolean allowInAppBrowser, boolean forceRequest, boolean keepWebAuthTokens) {
+        if (context == null || uri == null) { return; }
+        final Uri fObsUri = uri;
+        final boolean fObsAllowCustom = _allowCustom;
+        final boolean fObsTryTelegraph = tryTelegraph;
+        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptUrlOpen(context, fObsUri, () -> openUrl(context, fObsUri, fObsAllowCustom, fObsTryTelegraph, forceNotInternalForApps, inCaseLoading, browser, allowIntent, allowInAppBrowser, forceRequest, keepWebAuthTokens))) { return; }
         if (context == null || uri == null) {
             return;
         }
