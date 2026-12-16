@@ -46,6 +46,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
 
     enum class PreferenceItem {
         HEADER_CELL,
+        OBSIDIAN_CATEGORY,
         GENERAL_CATEGORY,
         APPEARANCE_CATEGORY,
         CHATS_CATEGORY,
@@ -87,6 +88,10 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asCustomShadow(headerSettingsCell, 198).setId(PreferenceItem.HEADER_CELL.id))
 
+        items.add(UItem.asHeader("Obsidian"))
+        items.add(uButton(PreferenceItem.OBSIDIAN_CATEGORY, "Obsidian Sozlamalari", R.drawable.msg_secret, showDivider = false, linkAlias = "obsidian"))
+        items.add(UItem.asShadow())
+
         items.add(UItem.asHeader(getString(R.string.Categories)))
         items.add(uButton(PreferenceItem.GENERAL_CATEGORY, getString(R.string.General), R.drawable.msg_media, linkAlias = "general"))
         items.add(uButton(PreferenceItem.APPEARANCE_CATEGORY, getString(R.string.Appearance), R.drawable.msg_theme, linkAlias = "appearance"))
@@ -117,6 +122,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         val clickedItem = PreferenceItem.entries[item.id - 1]
         when (clickedItem) {
             PreferenceItem.HEADER_CELL -> if (!BuildVars.PM_BUILD) (parentActivity as? LaunchActivity)?.checkAppUpdate(true)
+            PreferenceItem.OBSIDIAN_CATEGORY -> presentFragment(com.exteragram.messenger.obsidian.ObsidianSettingsActivity())
             PreferenceItem.GENERAL_CATEGORY -> presentFragment(GeneralPreferencesActivity())
             PreferenceItem.APPEARANCE_CATEGORY -> presentFragment(AppearancePreferencesActivity())
             PreferenceItem.CHATS_CATEGORY -> presentFragment(ChatsPreferencesActivity())
