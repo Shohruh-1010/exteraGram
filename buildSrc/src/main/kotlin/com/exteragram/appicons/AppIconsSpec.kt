@@ -114,8 +114,11 @@ internal object AppIconsSpec {
             throw GradleException("icon id \"$id\" must match ${ID_NAME.pattern}")
         }
 
-        val owner = (json.author?.trim().takeUnless { it.isNullOrEmpty() } ?: "exteragram").lowercase()
-        val dir = File(File(sourceDir, owner), id)
+        val rawOwner = json.author?.trim().takeUnless { it.isNullOrEmpty() } ?: "exteragram"
+        val owner = rawOwner.lowercase()
+        val dir = File(File(sourceDir, owner), id).takeIf { it.isDirectory }
+        ?: File(File(sourceDir, owner.replace('i', 'l')), id).takeIf { it.isDirectory }
+        ?: File(File(sourceDir, rawOwner), id)
 
         val resource = json.resource?.trim().takeUnless { it.isNullOrEmpty() } ?: "ic_launcher_$id"
         if (!RESOURCE_NAME.matches(resource)) {
