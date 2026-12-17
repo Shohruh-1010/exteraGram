@@ -65,7 +65,7 @@ half4 main(float2 xy) {
     float2 d = (xy - c) / c;
     float r2 = dot(d, d);
     float2 lo = float2(0.5, 0.5);
-    float2 hi = size - float2(0.5, 0.5);
+    float2 hi = max(lo, size - float2(0.5, 0.5));
     float2 uv = xy - d * c * r2 * 0.07 * p;
     float2 ca = d * (2.0 + 10.0 * r2) * p;
     half4 g = img.eval(clamp(uv, lo, hi));
@@ -88,7 +88,7 @@ half4 main(float2 xy) {
     float2 c = size * 0.5;
     float2 d = xy - c;
     float2 lo = float2(0.5, 0.5);
-    float2 hi = size - float2(0.5, 0.5);
+    float2 hi = max(lo, size - float2(0.5, 0.5));
     half4 acc = half4(0.0, 0.0, 0.0, 0.0);
     for (int i = 0; i < 12; i++) {
         float s = 1.0 - p * 0.14 * float(i) / 11.0;
@@ -105,7 +105,7 @@ uniform float p;
 half4 main(float2 xy) {
     if (xy.x < 0.0 || xy.y < 0.0 || xy.x > size.x || xy.y > size.y) return img.eval(xy);
     float2 lo = float2(0.5, 0.5);
-    float2 hi = size - float2(0.5, 0.5);
+    float2 hi = max(lo, size - float2(0.5, 0.5));
     float ph = fract(xy.x / cell);
     float w = sin(ph * 6.2831853);
     float2 uv = float2(xy.x + w * cell * 0.9 * p, xy.y);
@@ -125,7 +125,7 @@ uniform float p;
 half4 main(float2 xy) {
     if (xy.x < 0.0 || xy.y < 0.0 || xy.x > size.x || xy.y > size.y) return img.eval(xy);
     float2 lo = float2(0.5, 0.5);
-    float2 hi = size - float2(0.5, 0.5);
+    float2 hi = max(lo, size - float2(0.5, 0.5));
     float2 d = xy - center;
     float dist = length(d);
     float t = clamp(1.0 - dist / radius, 0.0, 1.0);
@@ -154,11 +154,13 @@ half4 main(float2 xy) {
     private val tracked = WeakHashMap<View, Boolean>()
     private val shines = WeakHashMap<View, GradientDrawable>()
     private val shineAnims = WeakHashMap<View, ObjectAnimator>()
-    private val settleMap = HashMap<Int, Int>()
+    private val settleMap = WeakHashMap<View, Int>()
+    private val baseTransY = WeakHashMap<View, Float>()
+    private val pressTokens = WeakHashMap<View, Int>()
     private var settleSeq = 0
+    private var pressSeq = 0
 
     private var gDown = -1L
-    private var gSwipe = -1L
     private var gToken = 0
     private var gCandidate: View? = null
     private var gApplied: View? = null
@@ -178,6 +180,7 @@ half4 main(float2 xy) {
 
     private var lastHaptic = 0L
     private var lastTransition = 0L
+    private var lastBackFinish = 0L
     private var lastPopup = 0L
     private var tabPos = -1
     @Volatile var backPred = 0f
@@ -289,7 +292,7 @@ half4 main(float2 xy) {
         val power = level(ObsidianConfig.glassLevel, GLASS_POWER) * k
         val w = view.width.toFloat()
         val h = view.height.toFloat()
-        val sized = w > 0f && h > 0f
+        val sized = w >= 1f && h >= 1f
         var effect: RenderEffect? = null
 
         if (SDK >= 33 && sized) {
@@ -334,7 +337,7 @@ half4 main(float2 xy) {
                 5 -> {
                     val s = shaders["ribbed"] as? RuntimeShader ?: return null
                     s.setFloatUniform("size", w, h)
-                    s.setFloatUniform("cell", 14f * d)
+                    s.setFloatUniform("cell", max(1f, 14f * d))
                     s.setFloatUniform("p", power)
                     var e = RenderEffect.createRuntimeShaderEffect(s, "img")
                     if (radius * 0.3f >= 1f) {
@@ -359,7 +362,7 @@ half4 main(float2 xy) {
     @RequiresApi(33)
     private fun applyLens33(view: View, cx: Float, cy: Float, radius: Float, p: Float, rim: Float) {
         val s = shaders["lens"] as? RuntimeShader ?: return
-        if (abs(p) < 0.01f) {
+        if (radius <= 1f || view.width <= 0 || view.height <= 0 || abs(p) < 0.01f) {
             clearRenderEffect31(view)
             return
         }
@@ -377,9 +380,11 @@ half4 main(float2 xy) {
 
     @JvmStatic
     fun onActivityTouch(activity: Activity, event: MotionEvent) {
-        ObsidianSecurity.setCurrentActivity(activity)
-        if (!ObsidianConfig.pressEnabled) return
         val action = event.actionMasked
+        if (action == MotionEvent.ACTION_DOWN) {
+            ObsidianSecurity.setCurrentActivity(activity)
+        }
+        if (!ObsidianConfig.pressEnabled) return
         if (action == MotionEvent.ACTION_MOVE) {
             if (follow) onMove(event)
             return
@@ -478,6 +483,7 @@ half4 main(float2 xy) {
         val h = view.height
         val d = density(view)
         tracked[view] = true
+        pressTokens[view] = ++pressSeq
         haptic(view)
 
         val kind = gKind
@@ -570,14 +576,19 @@ half4 main(float2 xy) {
         if (applied != null) {
             releaseView(applied)
         } else if (action == MotionEvent.ACTION_UP && cand != null) {
-            pressView(cand)
-            val pulse = TAP_PULSE_MS + (if (gKind == 5) 60L else 0L)
-            AndroidUtilities.runOnUIThread({ releaseView(cand) }, pulse)
+            if (pressView(cand)) {
+                val pToken = pressTokens[cand]
+                val pulse = TAP_PULSE_MS + (if (gKind == 5) 60L else 0L)
+                AndroidUtilities.runOnUIThread({
+                    if (pressTokens[cand] == pToken) releaseView(cand)
+                }, pulse)
+            }
         }
     }
 
     private fun releaseView(view: View) {
         if (!tracked.containsKey(view)) return
+        pressTokens[view] = ++pressSeq
         val style = ObsidianConfig.pressStyle
         val sp = speed()
         val (interp, dur) = when (style) {
@@ -683,6 +694,7 @@ half4 main(float2 xy) {
         if (fragment == null || !ObsidianConfig.transEnabled) return
         if (if (backward) !ObsidianConfig.transClose else !ObsidianConfig.transOpen) return
         val now = SystemClock.uptimeMillis()
+        if (backward && (now - lastBackFinish < 250L || fx["screen"] is BackTrackEffect)) return
         if (now - lastTransition < 80L) return
         val view = fragment.fragmentView ?: return
         if (view.parent == null) return
@@ -718,25 +730,30 @@ half4 main(float2 xy) {
 
     private fun animateIn(view: View, sx0: Float, sy0: Float, ty0: Float, duration: Long, interp: android.animation.TimeInterpolator) {
         if (sx0 == 1f && sy0 == 1f && ty0 == 0f) return
-        val baseTy = view.translationY
-        val key = view.hashCode()
+        val hadPending = baseTransY.containsKey(view)
+        val baseTy = if (hadPending) baseTransY[view]!! else view.translationY
+        if (ty0 != 0f && !hadPending) baseTransY[view] = baseTy
+        view.animate().cancel()
         val token = ++settleSeq
-        settleMap[key] = token
+        settleMap[view] = token
         view.scaleX = sx0
         view.scaleY = sy0
         val anim = view.animate().scaleX(1f).scaleY(1f)
         if (ty0 != 0f) {
             view.translationY = baseTy + ty0
             anim.translationY(baseTy)
+        } else if (hadPending) {
+            anim.translationY(baseTy)
         }
         anim.setStartDelay(0L).setDuration(duration).setInterpolator(interp).start()
         AndroidUtilities.runOnUIThread({
-            if (settleMap[key] == token) {
-                settleMap.remove(key)
+            if (settleMap[view] == token) {
+                settleMap.remove(view)
+                val savedTy = baseTransY.remove(view)
                 try {
                     view.scaleX = 1f
                     view.scaleY = 1f
-                    if (ty0 != 0f) view.translationY = baseTy
+                    if (savedTy != null) view.translationY = savedTy
                 } catch (_: Throwable) {}
             }
         }, duration + 80L)
@@ -754,7 +771,9 @@ half4 main(float2 xy) {
         } else 0f
         if (scaleDelta == 0f && (ObsidianConfig.glassType == 0 || SDK < 31)) return
         backPred = 0f
-        settleMap.remove(view.hashCode())
+        settleMap.remove(view)
+        baseTransY.remove(view)?.let { try { view.translationY = it } catch (_: Throwable) {} }
+        try { view.animate().cancel() } catch (_: Throwable) {}
         val predictive = (readField(layout, "predictiveInput") as? Boolean) ?: false
         runEffect("screen", BackTrackEffect(view, container, max(1, container.measuredWidth).toFloat(), scaleDelta, predictive))
     }
@@ -779,9 +798,17 @@ half4 main(float2 xy) {
             }
         }
         val track = fx["screen"] as? BackTrackEffect
-        if (track != null && !cancelled && !track.fading) {
-            settleMap.remove(track.view.hashCode())
-            track.startFade()
+        if (track != null) {
+            if (cancelled) {
+                backPred = 0f
+                stopSlot("screen")
+            } else {
+                lastBackFinish = SystemClock.uptimeMillis()
+                if (!track.fading) {
+                    settleMap.remove(track.view)
+                    track.startFade()
+                }
+            }
         }
     }
 
@@ -791,9 +818,12 @@ half4 main(float2 xy) {
         backPred = 0f
         if (cancelled) {
             stopSlot("screen")
-        } else if (!track.fading) {
-            settleMap.remove(track.view.hashCode())
-            track.startFade()
+        } else {
+            lastBackFinish = SystemClock.uptimeMillis()
+            if (!track.fading) {
+                settleMap.remove(track.view)
+                track.startFade()
+            }
         }
     }
 
@@ -825,7 +855,6 @@ half4 main(float2 xy) {
 
     @JvmStatic
     fun onFolderSwitch(incomingPage: View?) {
-        if (!gDone) gSwipe = gDown
         if (!ObsidianConfig.folderSwitch || !ObsidianConfig.transEnabled || incomingPage == null) return
         if (ObsidianConfig.glassType != 0 && SDK >= 31) {
             runEffect("screen", PageTrackEffect(incomingPage, 0.7f))
@@ -954,8 +983,7 @@ half4 main(float2 xy) {
             var rect: FloatArray = FloatArray(4),
             var radiiF: FloatArray = FloatArray(4),
             var ring: GradientDrawable? = null,
-            var ringT0: Long = 0L,
-            var lastAlpha: Int = -1
+            var ringT0: Long = 0L
         )
         private data class Dying(
             val d: GradientDrawable,
@@ -1173,13 +1201,14 @@ half4 main(float2 xy) {
                 val t = bgT + pad
                 val b = bgB - pad
                 if (r - l < 8f * d || b - t < 8f * d) return null
-                val rad = min(radCfg * d, (bgB - bgT - pad) / 2f)
+                val rad = min(radCfg * d, (b - t) / 2f)
                 val near = min(min(6f, radCfg) * d, rad)
                 val topSide = if (pinTop) near else rad
                 val botSide = if (pinBot || tail) near else rad
                 rect = floatArrayOf(l, t, r, b)
                 radii = if (out) floatArrayOf(rad, topSide, botSide, rad) else floatArrayOf(topSide, rad, rad, botSide)
             }
+            val safeRadii = radii ?: return null
             val sx = cell.scaleX; val sy = cell.scaleY
             val px = cell.pivotX; val py = cell.pivotY
             val x0 = cell.left + cell.translationX
@@ -1187,7 +1216,7 @@ half4 main(float2 xy) {
             val k = min(sx, sy)
             return Pair(
                 floatArrayOf(x0 + px + (rect[0] - px) * sx, y0 + py + (rect[1] - py) * sy, x0 + px + (rect[2] - px) * sx, y0 + py + (rect[3] - py) * sy),
-                floatArrayOf(radii!![0] * k, radii[1] * k, radii[2] * k, radii[3] * k)
+                floatArrayOf(safeRadii[0] * k, safeRadii[1] * k, safeRadii[2] * k, safeRadii[3] * k)
             )
         }
 
@@ -1266,8 +1295,7 @@ half4 main(float2 xy) {
             if (!fading) {
                 val target = if (predictive) backPred else (container.translationX / width).coerceIn(0f, 1f)
                 q += (target - q) * 0.5f
-                k = 1f - 0.4f * q
-                if (!predictive && q >= 0.55f) startFade()
+                k = (1f - 0.85f * q).coerceIn(0f, 1f)
             }
             if (fading) {
                 val t = (now - fadeT0) / fadeMs
@@ -1324,13 +1352,21 @@ half4 main(float2 xy) {
 
     private class PageTrackEffect(val page: View, val start: Float) : FrameEffect {
         var lastK = -1f
+        var moved = false
         val t0 = SystemClock.uptimeMillis()
         override fun step(now: Long, heavy: Boolean): Boolean {
             if (now - t0 > 15000L || page.visibility != View.VISIBLE) { stop(); return false }
             val w = page.width.toFloat()
             if (w <= 0f) return true
             val shift = abs(page.translationX)
-            if (shift < 1f) { stop(); return false }
+            if (shift >= 1f) {
+                moved = true
+            } else if (moved || now - t0 > 250L) {
+                stop()
+                return false
+            } else {
+                return true
+            }
             val k = start * min(shift / w, 1f)
             if (heavy && abs(k - lastK) > 0.03f) { lastK = k; applyGlass(page, k) }
             return true
