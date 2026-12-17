@@ -1,6 +1,17 @@
 package com.exteragram.messenger.obsidian
 
 object UzbekTransliterator {
+
+    private const val CYR_VOWELS = "АЕЁИОУЎЫЭЮЯаеёиоуўыэюя"
+    private const val CYR_VOWELS_AND_SIGNS = "АЕЁИОУЎЫЭЮЯаеёиоуўыэюяЪЬъь"
+    private const val LAT_VOWELS = "AaEeIiOoUuЎў"
+    private const val APOSTROPHES = "'ʼʻ‘’`′"
+
+    private val O_UPPER_REGEX = Regex("O[$APOSTROPHES]")
+    private val O_LOWER_REGEX = Regex("o[$APOSTROPHES]")
+    private val G_UPPER_REGEX = Regex("G[$APOSTROPHES]")
+    private val G_LOWER_REGEX = Regex("g[$APOSTROPHES]")
+
     fun isCyrillic(text: String): Boolean {
         var cyr = 0
         var lat = 0
@@ -20,7 +31,9 @@ object UzbekTransliterator {
         var i = 0
         while (i < text.length) {
             val ch = text[i]
-            val nextIsUpper = i + 1 < text.length && text[i + 1].isUpperCase()
+            val prev = if (i > 0) text[i - 1] else ' '
+            val next = if (i + 1 < text.length) text[i + 1] else ' '
+            val isAllCaps = next.isUpperCase() || (prev.isUpperCase() && !next.isLetter())
             val mapped = when (ch) {
                 'А' -> "A"; 'а' -> "a"
                 'Б' -> "B"; 'б' -> "b"
@@ -28,16 +41,14 @@ object UzbekTransliterator {
                 'Г' -> "G"; 'г' -> "g"
                 'Д' -> "D"; 'д' -> "d"
                 'Е' -> {
-                    val prev = if (i > 0) text[i - 1] else ' '
-                    val atWordStart = !prev.isLetter() || prev in "АЕЁИОУЫЭЮЯаеёиоуыэюяЪЬъь"
-                    if (atWordStart) (if (nextIsUpper) "YE" else "Ye") else "E"
+                    val atWordStart = !prev.isLetter() || prev in CYR_VOWELS_AND_SIGNS
+                    if (atWordStart) (if (isAllCaps) "YE" else "Ye") else "E"
                 }
                 'е' -> {
-                    val prev = if (i > 0) text[i - 1] else ' '
-                    val atWordStart = !prev.isLetter() || prev in "АЕЁИОУЫЭЮЯаеёиоуыэюяЪЬъь"
+                    val atWordStart = !prev.isLetter() || prev in CYR_VOWELS_AND_SIGNS
                     if (atWordStart) "ye" else "e"
                 }
-                'Ё' -> if (nextIsUpper) "YO" else "Yo"
+                'Ё' -> if (isAllCaps) "YO" else "Yo"
                 'ё' -> "yo"
                 'Ж' -> "J"; 'ж' -> "j"
                 'З' -> "Z"; 'з' -> "z"
@@ -55,27 +66,21 @@ object UzbekTransliterator {
                 'У' -> "U"; 'у' -> "u"
                 'Ф' -> "F"; 'ф' -> "f"
                 'Х' -> "X"; 'х' -> "x"
-                'Ц' -> {
-                    val prev = if (i > 0) text[i - 1] else ' '
-                    if (prev.isLetter() && prev !in "АЕЁИОУЫЭЮЯаеёиоуыэюяЪЬъь") (if (nextIsUpper) "TS" else "Ts") else "S"
-                }
-                'ц' -> {
-                    val prev = if (i > 0) text[i - 1] else ' '
-                    if (prev.isLetter() && prev !in "АЕЁИОУЫЭЮЯаеёиоуыэюяЪЬъь") "ts" else "s"
-                }
-                'Ч' -> if (nextIsUpper) "CH" else "Ch"
+                'Ц' -> if (prev in CYR_VOWELS) (if (isAllCaps) "TS" else "Ts") else "S"
+                'ц' -> if (prev in CYR_VOWELS) "ts" else "s"
+                'Ч' -> if (isAllCaps) "CH" else "Ch"
                 'ч' -> "ch"
-                'Ш' -> if (nextIsUpper) "SH" else "Sh"
+                'Ш' -> if (isAllCaps) "SH" else "Sh"
                 'ш' -> "sh"
-                'Щ' -> if (nextIsUpper) "SH" else "Sh"
+                'Щ' -> if (isAllCaps) "SH" else "Sh"
                 'щ' -> "sh"
                 'Ъ', 'ъ' -> "ʼ"
                 'Ы' -> "I"; 'ы' -> "i"
                 'Ь', 'ь' -> ""
                 'Э' -> "E"; 'э' -> "e"
-                'Ю' -> if (nextIsUpper) "YU" else "Yu"
+                'Ю' -> if (isAllCaps) "YU" else "Yu"
                 'ю' -> "yu"
-                'Я' -> if (nextIsUpper) "YA" else "Ya"
+                'Я' -> if (isAllCaps) "YA" else "Ya"
                 'я' -> "ya"
                 'Ў' -> "Oʻ"; 'ў' -> "oʻ"
                 'Қ' -> "Q"; 'қ' -> "q"
@@ -91,19 +96,25 @@ object UzbekTransliterator {
 
     fun latinToCyrillic(text: String): String {
         val normalized = text
-            .replace("O'", "Ў").replace("o'", "ў")
-            .replace("O‘", "Ў").replace("o‘", "ў")
-            .replace("Oʻ", "Ў").replace("oʻ", "ў")
-            .replace("O`", "Ў").replace("o`", "ў")
-            .replace("G'", "Ғ").replace("g'", "ғ")
-            .replace("G‘", "Ғ").replace("g‘", "ғ")
-            .replace("Gʻ", "Ғ").replace("gʻ", "ғ")
-            .replace("G`", "Ғ").replace("g`", "ғ")
+            .replace(O_UPPER_REGEX, "Ў")
+            .replace(O_LOWER_REGEX, "ў")
+            .replace(G_UPPER_REGEX, "Ғ")
+            .replace(G_LOWER_REGEX, "ғ")
         val sb = StringBuilder(normalized.length)
         var i = 0
         while (i < normalized.length) {
             val ch = normalized[i]
+            val prev = if (i > 0) normalized[i - 1] else ' '
             val next = if (i + 1 < normalized.length) normalized[i + 1] else '\u0000'
+            val third = if (i + 2 < normalized.length) normalized[i + 2] else '\u0000'
+
+            if ((ch == 's' || ch == 'S') && next in APOSTROPHES && (third == 'h' || third == 'H')) {
+                sb.append(if (ch == 'S') 'С' else 'с')
+                sb.append(if (third == 'H') 'Ҳ' else 'ҳ')
+                i += 3
+                continue
+            }
+
             val pair = "$ch$next"
             val digraph = when (pair) {
                 "SH", "Sh" -> "Ш"; "sh" -> "ш"
@@ -112,7 +123,14 @@ object UzbekTransliterator {
                 "YU", "Yu" -> "Ю"; "yu" -> "ю"
                 "YA", "Ya" -> "Я"; "ya" -> "я"
                 "YE", "Ye" -> "Е"; "ye" -> "е"
-                "TS", "Ts" -> "Ц"; "ts" -> "ц"
+                "TS", "Ts", "ts" -> {
+                    val rest = normalized.substring(i + 2).lowercase()
+                    val isLoanTs = rest.startsWith("iya") || rest.startsWith("iy") ||
+                        rest.startsWith("ey") || rest.startsWith("ent") ||
+                        rest.startsWith("ess") || rest.startsWith("ikl") ||
+                        (rest.startsWith("er") && prev in LAT_VOWELS)
+                    if (isLoanTs) (if (ch == 'T') "Ц" else "ц") else null
+                }
                 else -> null
             }
             if (digraph != null) {
@@ -124,14 +142,8 @@ object UzbekTransliterator {
                 'A' -> "А"; 'a' -> "а"
                 'B' -> "Б"; 'b' -> "б"
                 'D' -> "Д"; 'd' -> "д"
-                'E' -> {
-                    val prev = if (i > 0) normalized[i - 1] else ' '
-                    if (!prev.isLetter()) "Э" else "Е"
-                }
-                'e' -> {
-                    val prev = if (i > 0) normalized[i - 1] else ' '
-                    if (!prev.isLetter()) "э" else "е"
-                }
+                'E' -> if (!prev.isLetter() || prev in LAT_VOWELS) "Э" else "Е"
+                'e' -> if (!prev.isLetter() || prev in LAT_VOWELS) "э" else "е"
                 'F' -> "Ф"; 'f' -> "ф"
                 'G' -> "Г"; 'g' -> "г"
                 'H' -> "Ҳ"; 'h' -> "ҳ"
@@ -152,7 +164,7 @@ object UzbekTransliterator {
                 'X' -> "Х"; 'x' -> "х"
                 'Y' -> "Й"; 'y' -> "й"
                 'Z' -> "З"; 'z' -> "з"
-                '\'', 'ʼ', '‘', '’', '`' -> "ъ"
+                in APOSTROPHES -> "ъ"
                 else -> ch.toString()
             }
             sb.append(mapped)
