@@ -5,6 +5,11 @@ import android.content.SharedPreferences
 import org.telegram.messenger.ApplicationLoader
 
 object ObsidianConfig {
+    const val RELEASE_CHANNEL_USERNAME = "Obsidian_release"
+    const val RELEASE_CHANNEL_URL = "https://t.me/Obsidian_release"
+    const val NEWS_CHANNEL_USERNAME = "obsidian_hq"
+    const val NEWS_CHANNEL_URL = "https://t.me/obsidian_hq"
+
     private val prefs: SharedPreferences by lazy {
         ApplicationLoader.applicationContext.getSharedPreferences("obsidian_config", Context.MODE_PRIVATE)
     }
@@ -44,7 +49,7 @@ object ObsidianConfig {
         set(v) = prefs.edit().putBoolean("press_enabled", v).apply()
 
     var pressStyle: Int
-        get() = prefs.getInt("press_style", 1) // 0: squeeze, 1: spring, 2: jelly, 3: lift, 4: none
+        get() = prefs.getInt("press_style", 1)
         set(v) = prefs.edit().putInt("press_style", v).apply()
 
     var pressDepth: Int
@@ -132,7 +137,7 @@ object ObsidianConfig {
         set(v) = prefs.edit().putInt("trans_level", v).apply()
 
     var glassType: Int
-        get() = prefs.getInt("glass_type", 2) // 0: none, 1: frosted, 2: liquid, 3: tinted, 4: zoom, 5: ribbed
+        get() = prefs.getInt("glass_type", 2)
         set(v) = prefs.edit().putInt("glass_type", v).apply()
 
     var glassLevel: Int
@@ -179,16 +184,99 @@ object ObsidianConfig {
         get() = prefs.getInt("anim_speed", 1)
         set(v) = prefs.edit().putInt("anim_speed", v).apply()
 
-    // --- Obsidian Qo'shimcha ---
+    // --- Obsidian Qoʻshimcha ---
     var uzbekTranslitEnabled: Boolean
         get() = prefs.getBoolean("uzbek_translit", true)
         set(v) = prefs.edit().putBoolean("uzbek_translit", v).apply()
 
+    // --- Ghost Mode (5/5) ---
     var ghostModeEnabled: Boolean
         get() = prefs.getBoolean("ghost_mode", false)
         set(v) = prefs.edit().putBoolean("ghost_mode", v).apply()
 
+    var ghostHideOnline: Boolean
+        get() = prefs.getBoolean("ghost_hide_online", false)
+        set(v) = prefs.edit().putBoolean("ghost_hide_online", v).apply()
+
+    var ghostHideRead: Boolean
+        get() = prefs.getBoolean("ghost_hide_read", false)
+        set(v) = prefs.edit().putBoolean("ghost_hide_read", v).apply()
+
+    var ghostHideStories: Boolean
+        get() = prefs.getBoolean("ghost_hide_stories", false)
+        set(v) = prefs.edit().putBoolean("ghost_hide_stories", v).apply()
+
+    var ghostHideTyping: Boolean
+        get() = prefs.getBoolean("ghost_hide_typing", false)
+        set(v) = prefs.edit().putBoolean("ghost_hide_typing", v).apply()
+
+    var ghostHideAudioRead: Boolean
+        get() = prefs.getBoolean("ghost_hide_audio_read", false)
+        set(v) = prefs.edit().putBoolean("ghost_hide_audio_read", v).apply()
+
+    var ghostReadOnInteract: Boolean
+        get() = prefs.getBoolean("ghost_read_on_interact", true)
+        set(v) = prefs.edit().putBoolean("ghost_read_on_interact", v).apply()
+
+    var ghostScheduleMessages: Boolean
+        get() = prefs.getBoolean("ghost_schedule_messages", false)
+        set(v) = prefs.edit().putBoolean("ghost_schedule_messages", v).apply()
+
+    var ghostSendWithoutSound: Int
+        get() = prefs.getInt("ghost_send_without_sound", 0) // 0: Hech qachon, 1: Doim, 2: Ghost rejimda
+        set(v) = prefs.edit().putInt("ghost_send_without_sound", v).apply()
+
+    var ghostStoryAlert: Boolean
+        get() = prefs.getBoolean("ghost_story_alert", true)
+        set(v) = prefs.edit().putBoolean("ghost_story_alert", v).apply()
+
+    fun ghostEnabledCount(): Int {
+        var count = 0
+        if (ghostHideOnline) count++
+        if (ghostHideRead) count++
+        if (ghostHideStories) count++
+        if (ghostHideTyping) count++
+        if (ghostHideAudioRead) count++
+        return count
+    }
+
+    fun setAllGhostFlags(enabled: Boolean) {
+        prefs.edit()
+            .putBoolean("ghost_mode", enabled)
+            .putBoolean("ghost_hide_online", enabled)
+            .putBoolean("ghost_hide_read", enabled)
+            .putBoolean("ghost_hide_stories", enabled)
+            .putBoolean("ghost_hide_typing", enabled)
+            .putBoolean("ghost_hide_audio_read", enabled)
+            .apply()
+    }
+
+    // --- Spy ---
     var antiDeleteEnabled: Boolean
         get() = prefs.getBoolean("anti_delete", true)
         set(v) = prefs.edit().putBoolean("anti_delete", v).apply()
+
+    var spySaveEdits: Boolean
+        get() = prefs.getBoolean("spy_save_edits", true)
+        set(v) = prefs.edit().putBoolean("spy_save_edits", v).apply()
+
+    var spyExclusions: String
+        get() = prefs.getString("spy_exclusions", "") ?: ""
+        set(v) = prefs.edit().putString("spy_exclusions", v).apply()
+
+    var spySaveAttachments: Boolean
+        get() = prefs.getBoolean("spy_save_attachments", true)
+        set(v) = prefs.edit().putBoolean("spy_save_attachments", v).apply()
+
+    var spyAttachmentsLimitIndex: Int
+        get() = prefs.getInt("spy_attachments_limit_idx", 5) // 0: 300 MB .. 5: Cheksiz
+        set(v) = prefs.edit().putInt("spy_attachments_limit_idx", v).apply()
+
+    var spySaveReadDate: Boolean
+        get() = prefs.getBoolean("spy_save_read_date", false)
+        set(v) = prefs.edit().putBoolean("spy_save_read_date", v).apply()
+
+    var spySaveLastSeen: Boolean
+        get() = prefs.getBoolean("spy_save_last_seen", false)
+        set(v) = prefs.edit().putBoolean("spy_save_last_seen", v).apply()
 }
