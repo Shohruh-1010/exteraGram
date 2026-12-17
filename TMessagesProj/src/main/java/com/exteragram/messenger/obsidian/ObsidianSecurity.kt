@@ -381,9 +381,9 @@ object ObsidianSecurity {
     }
 
     private fun contains777000(params: SendMessagesHelper.SendMessageParams): Boolean {
-        if (is777000Message(params.message)) return true
-        params.messages?.forEach { if (is777000Message(it)) return true }
-        return false
+    if (is777000Message(params.replyToMsg)) return true
+    if (is777000Message(params.replyToTopMsg)) return true
+    return false
     }
 
     private fun is777000Message(msg: MessageObject?): Boolean {
@@ -641,7 +641,7 @@ object ObsidianSecurity {
 
                 val dialog = AlertDialog.Builder(act)
                     .setView(outer)
-                    .setCancelable(True)
+                    .setCancelable(true)
                     .create()
                 dialog.setOnDismissListener { dialogOpen = false }
                 dialog.show()
