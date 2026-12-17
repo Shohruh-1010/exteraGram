@@ -44,6 +44,12 @@ jobs:
           printf "%s\n" "$API_KEYS_CONTENT" > API_KEYS
           printf "%s" "$KEYSTORE_BASE64" | base64 -d > TMessagesProj/config/exteraGram.jks
 
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
