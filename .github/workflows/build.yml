@@ -48,12 +48,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           validate-wrappers: false
+
+      - name: Generate Obsidian app icons
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq webp librsvg2-bin
+          chmod +x gradlew
+          ./gradlew :TMessagesProj:generateAppIcons --stacktrace
 
       - name: Build Obsidian APK
         run: |
