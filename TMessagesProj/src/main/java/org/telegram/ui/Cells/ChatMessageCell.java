@@ -16593,6 +16593,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         return LocaleController.getInstance().getFormatterDay().format((long) (message.messageOwner.date) * 1000);
     }
 
+    private boolean obsMeasuredDeleted;
+
     void measureTime(MessageObject messageObject) {
         CharSequence signString;
         boolean signAfterTime = false;
@@ -16729,6 +16731,24 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 repeatString = TextUtils.concat(formatString(R.string.MessageScheduledRepeatSeconds, period), ", ", currentTimeString);
             }
             currentTimeString = SpannableStringBuilder.valueOf(repeatString);
+        }
+        obsMeasuredDeleted = false;
+        if (currentMessageObject != null && currentMessageObject.messageOwner != null) {
+            boolean _obsIsCh = currentMessageObject.messageOwner.peer_id instanceof TLRPC.TL_peerChannel;
+            if (com.exteragram.messenger.obsidian.ObsidianSpy.isDeleted(currentMessageObject.getDialogId(), currentMessageObject.getId(), _obsIsCh)) {
+                obsMeasuredDeleted = true;
+                android.graphics.drawable.Drawable _obsRaw = androidx.core.content.ContextCompat.getDrawable(getContext(), R.drawable.msg_delete);
+                if (_obsRaw != null) {
+                    android.graphics.drawable.Drawable _obsTrash = _obsRaw.mutate();
+                    int _obsSz = dp(12);
+                    _obsTrash.setBounds(0, 0, _obsSz, _obsSz);
+                    android.text.SpannableStringBuilder _obsDel = new android.text.SpannableStringBuilder("x ");
+                    org.telegram.ui.Components.ColoredImageSpan _obsSpan = new org.telegram.ui.Components.ColoredImageSpan(_obsTrash);
+                    _obsDel.setSpan(_obsSpan, 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    currentTimeString = new android.text.SpannableStringBuilder(TextUtils.concat(_obsDel, currentTimeString));
+                    additionalDrawableWidth += dp(6);
+                }
+            }
         }
         timeTextWidth = timeWidth = (int) Math.ceil(Theme.chat_timePaint.measureText(currentTimeString, 0, currentTimeString == null ? 0 : currentTimeString.length()));
         if (additionalDrawableWidth != 0) {
@@ -23116,6 +23136,14 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     public void drawTime(Canvas canvas, float alpha, boolean fromParent) {
+        if (!obsMeasuredDeleted && currentMessageObject != null && currentMessageObject.messageOwner != null) {
+            boolean _obsIsCh = currentMessageObject.messageOwner.peer_id instanceof TLRPC.TL_peerChannel;
+            if (com.exteragram.messenger.obsidian.ObsidianSpy.isDeleted(currentMessageObject.getDialogId(), currentMessageObject.getId(), _obsIsCh)) {
+                obsMeasuredDeleted = true;
+                measureTime(currentMessageObject);
+                requestLayout();
+            }
+        }
         boolean hideStickerTime = StickerTime.isHidden(currentMessageObject);
         boolean stickerTimeSelectionVisible = isBackgroundSelectionVisible();
         boolean blockedByPinchOverlay = !drawFromPinchToZoom && delegate != null && delegate.getPinchToZoomHelper() != null && delegate.getPinchToZoomHelper().isInOverlayModeFor(this) && shouldDrawTimeOnMedia();

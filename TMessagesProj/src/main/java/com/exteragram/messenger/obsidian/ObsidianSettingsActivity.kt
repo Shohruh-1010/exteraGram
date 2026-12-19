@@ -772,6 +772,7 @@ class ObsidianSpyActivity : BaseFragment() {
             saveEditsRow -> toggle(view, !ObsidianConfig.spySaveEdits) { ObsidianConfig.spySaveEdits = it }
             exclusionsRow -> showExclusionsDialog(ctx)
             saveAttachRow -> toggle(view, !ObsidianConfig.spySaveAttachments) { ObsidianConfig.spySaveAttachments = it }
+            attachFolderRow -> ObsidianSpy.showAttachmentsFolderDialog(ctx)
             saveReadDateRow -> toggle(view, !ObsidianConfig.spySaveReadDate) { ObsidianConfig.spySaveReadDate = it }
             saveLastSeenRow -> toggle(view, !ObsidianConfig.spySaveLastSeen) { ObsidianConfig.spySaveLastSeen = it }
             exportDbRow, importDbRow -> {

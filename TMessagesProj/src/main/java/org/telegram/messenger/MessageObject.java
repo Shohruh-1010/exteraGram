@@ -2123,6 +2123,12 @@ public class MessageObject {
             int[] emojiOnly = allowsBigEmoji() ? new int[1] : null;
             messageText = Emoji.replaceEmoji(messageText, paint.getFontMetricsInt(), false, emojiOnly);
             messageText = replaceAnimatedEmoji(messageText, paint.getFontMetricsInt());
+            if (com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getSpySaveEdits() && messageOwner != null && messageOwner.edit_date != 0) {
+                CharSequence _obsEditPrev = com.exteragram.messenger.obsidian.ObsidianSpy.formatEditHistoryPreview(currentAccount, getDialogId(), getId(), messageText);
+                if (_obsEditPrev != null) {
+                    messageText = _obsEditPrev;
+                }
+            }
             if (emojiOnly != null && emojiOnly[0] > 1) {
                 replaceEmojiToLottieFrame(messageText, emojiOnly);
             }

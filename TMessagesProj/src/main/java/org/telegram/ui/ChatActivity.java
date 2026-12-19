@@ -1493,6 +1493,8 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_COPY_PHOTO = 203;
     private final static int OPTION_DETAILS = 204;
     private final static int OPTION_HISTORY = 205;
+    private final static int OPTION_OBSIDIAN_READ_MESSAGE = 991002;
+    private final static int OPTION_OBSIDIAN_EDIT_HISTORY = 991004;
     public final static int OPTION_GENERATE = 206;
     private final static int OPTION_IMPORT_SETTINGS = 207;
     private final static int OPTION_PLUGINS_ITEMS = 208;
@@ -4853,6 +4855,12 @@ public class ChatActivity extends BaseFragment implements
                 headerItem.lazilyAddSubItem(boost_group, R.drawable.boosts, getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
             }
             translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));
+            if (currentChat != null) {
+                headerItem.lazilyAddSubItem(991003, R.drawable.msg_seen, "Barcha @ larni tozalash").setOnClickListener(v -> {
+                    if (headerItem != null) headerItem.closeSubMenu();
+                    com.exteragram.messenger.obsidian.ObsidianGhost.clearAllMentions(currentAccount, getDialogId(), isTopic ? threadMessageId : 0L);
+                });
+            }
             headerItem.lazilyAddSubItem(991001, R.drawable.msg_translate, "Obsidian Tarjima").setOnClickListener(v -> {
                 if (headerItem != null) headerItem.closeSubMenu();
                 if (getParentActivity() == null) return;
@@ -33790,6 +33798,18 @@ public class ChatActivity extends BaseFragment implements
                 selectedObject = message;
                 selectedObjectGroup = groupedMessages;
                 fillMessageMenu(primaryMessage, icons, items, options);
+                if (primaryMessage != null && primaryMessage.getId() > 0 && !primaryMessage.scheduled && !primaryMessage.isSponsored()) {
+                    if (!primaryMessage.isOut()) {
+                        items.add("Read Message");
+                        options.add(OPTION_OBSIDIAN_READ_MESSAGE);
+                        icons.add(R.drawable.msg_seen);
+                    }
+                    if (com.exteragram.messenger.obsidian.ObsidianSpy.hasEditHistory(currentAccount, primaryMessage.getDialogId(), primaryMessage.getId())) {
+                        items.add("Tahrirlash tarixi");
+                        options.add(OPTION_OBSIDIAN_EDIT_HISTORY);
+                        icons.add(R.drawable.msg_edit);
+                    }
+                }
             }
 
             if (selectedObject != null && selectedObject.isHiddenSensitive() && !selectedObject.isMediaSpoilersRevealed) {
@@ -36366,6 +36386,35 @@ public class ChatActivity extends BaseFragment implements
         }
         boolean preserveDim = false;
         switch (option) {
+            case OPTION_OBSIDIAN_READ_MESSAGE: {
+                final MessageObject msg = selectedObject;
+                if (msg != null) {
+                    boolean readMedia = msg.messageOwner != null && msg.messageOwner.media_unread;
+                    int msgDate = msg.messageOwner != null ? msg.messageOwner.date : 0;
+                    com.exteragram.messenger.obsidian.ObsidianGhost.markSingleMessageRead(
+                            currentAccount,
+                            msg.getDialogId(),
+                            msg.getId(),
+                            msgDate,
+                            isTopic ? threadMessageId : 0L,
+                            readMedia
+                    );
+                }
+                closeMenu(false);
+                break;
+            }
+            case OPTION_OBSIDIAN_EDIT_HISTORY: {
+                if (selectedObject != null) {
+                    com.exteragram.messenger.obsidian.ObsidianSpy.showEditHistoryDialog(
+                            getParentActivity(),
+                            currentAccount,
+                            selectedObject.getDialogId(),
+                            selectedObject.getId()
+                    );
+                }
+                closeMenu(false);
+                break;
+            }
             case OPTION_RETRY: {
                 final MessageObject object = selectedObject;
                 final MessageObject.GroupedMessages group = selectedObjectGroup;

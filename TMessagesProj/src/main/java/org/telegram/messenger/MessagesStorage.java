@@ -8071,6 +8071,50 @@ public class MessagesStorage extends BaseController {
         return result[0];
     }
 
+    public ArrayList<TLRPC.Message> obsidianGetMessagesForSpy(long dialogId, ArrayList<Integer> msgIds) {
+        ArrayList<TLRPC.Message> result = new ArrayList<>();
+        if (msgIds == null || msgIds.isEmpty()) {
+            return result;
+        }
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        String ids = TextUtils.join(",", msgIds);
+        String sql = dialogId != 0
+                ? String.format(Locale.US, "SELECT data FROM messages_v2 WHERE uid = %d AND mid IN (%s)", dialogId, ids)
+                : String.format(Locale.US, "SELECT data FROM messages_v2 WHERE mid IN (%s)", ids);
+        postOrRunOnStorageQueue(() -> {
+            SQLiteCursor cursor = null;
+            try {
+                cursor = database.queryFinalized(sql);
+                while (cursor.next()) {
+                    NativeByteBuffer data = cursor.byteBufferValue(0);
+                    if (data != null) {
+                        TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                        if (message != null && (dialogId != 0 || !(message.peer_id instanceof TLRPC.TL_peerChannel))) {
+                            message.readAttachPath(data, getUserConfig().clientUserId);
+                            result.add(message);
+                        }
+                        data.reuse();
+                    }
+                }
+                cursor.dispose();
+                cursor = null;
+            } catch (Exception e) {
+                checkSQLException(e);
+            } finally {
+                if (cursor != null) {
+                    cursor.dispose();
+                }
+                countDownLatch.countDown();
+            }
+        });
+        try {
+            countDownLatch.await();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+        return result;
+    }
+
     public TLRPC.Message getMessage(long dialogId, long msgId) {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         AtomicReference<TLRPC.Message> ref = new AtomicReference<>();
@@ -15072,6 +15116,9 @@ public class MessagesStorage extends BaseController {
 
                 deleteFromDownloadQueue(idsToDelete, true);
                 AndroidUtilities.runOnUIThread(() -> getFileLoader().cancelLoadFiles(namesToDelete));
+                if (com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getSpySaveAttachments()) {
+                    com.exteragram.messenger.obsidian.ObsidianSpy.backupFilesBeforeDelete(filesToDelete);
+                }
                 getFileLoader().deleteFiles(filesToDelete, 0);
 
                 for (int a = 0; a < dialogsToUpdate.size(); a++) {
@@ -15688,6 +15735,9 @@ public class MessagesStorage extends BaseController {
 
             deleteFromDownloadQueue(idsToDelete, true);
             AndroidUtilities.runOnUIThread(() -> getFileLoader().cancelLoadFiles(namesToDelete));
+            if (com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getSpySaveAttachments()) {
+                com.exteragram.messenger.obsidian.ObsidianSpy.backupFilesBeforeDelete(filesToDelete);
+            }
             getFileLoader().deleteFiles(filesToDelete, 0);
 
             for (int a = 0; a < dialogsToUpdate.size(); a++) {

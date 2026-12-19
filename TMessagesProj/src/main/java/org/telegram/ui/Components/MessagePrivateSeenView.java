@@ -156,7 +156,12 @@ public class MessagePrivateSeenView extends FrameLayout {
         req.msg_id = messageId;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
             if (err != null) {
-                if ("USER_PRIVACY_RESTRICTED".equals(err.text)) {
+                int _obsReadDate = com.exteragram.messenger.obsidian.ObsidianSpy.getSavedReadDate(currentAccount, dialogId, messageId);
+                if (_obsReadDate > 0) {
+                    isPremiumLocked = false;
+                    valueTextView.setText(LocaleController.formatPmSeenDate(_obsReadDate) + " (saqlangan)");
+                    premiumTextView.setVisibility(View.GONE);
+                } else if ("USER_PRIVACY_RESTRICTED".equals(err.text)) {
                     valueTextView.setText(LocaleController.getString(R.string.PmReadUnknown));
                     premiumTextView.setVisibility(View.GONE);
                 } else if ("YOUR_PRIVACY_RESTRICTED".equals(err.text)) {
@@ -170,6 +175,7 @@ public class MessagePrivateSeenView extends FrameLayout {
                 }
             } else if (res instanceof TLRPC.TL_outboxReadDate) {
                 TLRPC.TL_outboxReadDate r = (TLRPC.TL_outboxReadDate) res;
+                com.exteragram.messenger.obsidian.ObsidianSpy.saveMessageReadDate(currentAccount, dialogId, messageId, r.date);
                 valueTextView.setText(LocaleController.formatPmSeenDate(r.date));
                 premiumTextView.setVisibility(View.GONE);
             }

@@ -19115,9 +19115,10 @@ public class MessagesController extends BaseController implements NotificationCe
                     value = getMessagesStorage().getDialogReadMax(true, dialogId);
                 }
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
+                com.exteragram.messenger.obsidian.ObsidianSpy.saveOutboxReadDate(currentAccount, dialogId, update.max_id, date > 0 ? date : getConnectionsManager().getCurrentTime());
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                 TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
-                if (!com.exteragram.messenger.obsidian.ObsidianSpy.shouldKeepDeleted(0L, update.messages)) {
+                if (!com.exteragram.messenger.obsidian.ObsidianSpy.shouldKeepDeleted(currentAccount, 0L, update.messages)) {
                     if (deletedMessages == null) {
                         deletedMessages = new LongSparseArray<>();
                     }
@@ -19649,7 +19650,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     FileLog.d(baseUpdate + " channelId = " + update.channel_id);
                 }
                 long dialogId = -update.channel_id;
-                if (!com.exteragram.messenger.obsidian.ObsidianSpy.shouldKeepDeleted(dialogId, update.messages)) {
+                if (!com.exteragram.messenger.obsidian.ObsidianSpy.shouldKeepDeleted(currentAccount, dialogId, update.messages)) {
                     if (deletedMessages == null) {
                         deletedMessages = new LongSparseArray<>();
                     }
