@@ -383,8 +383,21 @@ class ObsidianSettingsActivity : BaseFragment() {
             antiScamRow -> presentFragment(ObsidianAntiScamActivity())
             glassRow -> presentFragment(ObsidianGlassActivity())
             translitRow -> {
-                ObsidianConfig.uzbekTranslitEnabled = !ObsidianConfig.uzbekTranslitEnabled
-                adapter.notifyItemChanged(translitRow)
+                val modes = arrayOf(
+                    "O\u02bbchiq",
+                    "Lotin \u2192 Kirill",
+                    "Kirill \u2192 Lotin",
+                    "Yangi alifbo (\u00f6, \u011f, \u015f, \u00e7)"
+                )
+                AlertDialog.Builder(ctx)
+                    .setTitle("Obsidian Tarjima")
+                    .setItems(modes) { _, which ->
+                        ObsidianConfig.uzbekTranslitMode = which
+                        ObsidianConfig.uzbekTranslitEnabled = (which != 0)
+                        adapter.notifyItemChanged(translitRow)
+                    }
+                    .setNegativeButton("Bekor qilish", null)
+                    .show()
             }
             releaseRow -> Browser.openUrl(ctx, ObsidianConfig.RELEASE_CHANNEL_URL)
             newsRow -> Browser.openUrl(ctx, ObsidianConfig.NEWS_CHANNEL_URL)
@@ -444,7 +457,9 @@ class ObsidianSettingsActivity : BaseFragment() {
                 }
                 translitRow -> {
                     val row = holder.itemView as ObsidianMenuRow
-                    row.bind(4, "Lotin ↔ Kirill", if (ObsidianConfig.uzbekTranslitEnabled) "Yoqilgan" else "Oʻchiq", false)
+                    val modeLabels = arrayOf("O\u02bbchiq", "Lotin \u2192 Kirill", "Kirill \u2192 Lotin", "Yangi alifbo")
+                    val curMode = if (ObsidianConfig.uzbekTranslitEnabled) ObsidianConfig.uzbekTranslitMode.coerceIn(0, 3) else 0
+                    row.bind(4, "Lotin \u2194 Kirill", modeLabels[curMode], false)
                     applyObsidianCardStyle(row, top = false, bottom = true)
                 }
                 releaseRow -> {

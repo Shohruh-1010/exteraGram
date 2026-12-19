@@ -4456,11 +4456,19 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     public void sendMessage(SendMessageParams sendMessageParams) {
         final SendMessageParams fObsParams = sendMessageParams;
         if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptSendMessage(fObsParams, () -> sendMessage(fObsParams))) { return; }
-        if (fObsParams != null && fObsParams.message != null && com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitEnabled()) {
+        if (fObsParams != null && com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitEnabled()) {
             int _obsMode = com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitMode();
             if (_obsMode != 0) {
-                fObsParams.message = com.exteragram.messenger.obsidian.UzbekTransliterator.applyMode(fObsParams.message, _obsMode);
+                if (fObsParams.message != null && !fObsParams.message.startsWith("/")) {
+                    fObsParams.message = com.exteragram.messenger.obsidian.UzbekTransliterator.applyMode(fObsParams.message, _obsMode);
+                }
+                if (fObsParams.caption != null && !fObsParams.caption.startsWith("/")) {
+                    fObsParams.caption = com.exteragram.messenger.obsidian.UzbekTransliterator.applyMode(fObsParams.caption, _obsMode);
+                }
             }
+        }
+        if (fObsParams != null) {
+            com.exteragram.messenger.obsidian.ObsidianGhost.onMessageSent(fObsParams.peer);
         }
         SendMessageParams modifiedParams = hooks.executeSendMessageHook(currentAccount, sendMessageParams);
         if (modifiedParams != null) {
@@ -4496,7 +4504,13 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLRPC.ReplyMarkup replyMarkup = sendMessageParams.replyMarkup;
         HashMap<String, String> params = sendMessageParams.params;
         boolean notify = sendMessageParams.notify;
+        if (com.exteragram.messenger.obsidian.ObsidianGhost.shouldSendSilent()) {
+            notify = false;
+        }
         int scheduleDate = sendMessageParams.scheduleDate;
+        if (scheduleDate == 0 && com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getGhostScheduleMessages() && !DialogObject.isEncryptedDialog(peer) && peer != getUserConfig().getClientUserId()) {
+            scheduleDate = getConnectionsManager().getCurrentTime() + 15;
+        }
         int scheduleRepeatPeriod = sendMessageParams.scheduleRepeatPeriod;
         int ttl = sendMessageParams.ttl;
         Object parentObject = sendMessageParams.parentObject;

@@ -492,6 +492,22 @@ public class ConnectionsManager extends BaseController {
             }
             object = modifiedRequest;
             object = FeedRequestNormalizer.normalize(currentAccount, object);
+            if (com.exteragram.messenger.obsidian.ObsidianGhost.shouldBlockRequest(object)) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("Request cancelled by ObsidianGhost: " + requestName);
+                }
+                Utilities.stageQueue.postRunnable(() -> {
+                    TLRPC.TL_error ghostError = new TLRPC.TL_error();
+                    ghostError.code = 403;
+                    ghostError.text = "OBSIDIAN_GHOST";
+                    if (onComplete != null) {
+                        onComplete.run(null, ghostError);
+                    } else if (onCompleteTimestamp != null) {
+                        onCompleteTimestamp.run(null, ghostError, 0);
+                    }
+                });
+                return;
+            }
 
             NativeByteBuffer buffer = new NativeByteBuffer(object.getObjectSize());
             object.serializeToStream(buffer);

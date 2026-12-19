@@ -186,7 +186,7 @@ object ObsidianConfig {
 
     // --- Obsidian Qoʻshimcha ---
     var uzbekTranslitEnabled: Boolean
-        get() = prefs.getBoolean("uzbek_translit", true)
+        get() = prefs.getBoolean("uzbek_translit", false)
         set(v) = prefs.edit().putBoolean("uzbek_translit", v).apply()
 
     // 0: O'chiq, 1: Lotin -> Kirill, 2: Kirill -> Lotin, 3: Yangi alifbo (ö, ğ, ş, ç)
