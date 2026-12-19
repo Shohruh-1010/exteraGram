@@ -4855,17 +4855,31 @@ public class ChatActivity extends BaseFragment implements
             translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));
             headerItem.lazilyAddSubItem(991001, R.drawable.msg_translate, "Obsidian Tarjima").setOnClickListener(v -> {
                 if (headerItem != null) headerItem.closeSubMenu();
+                if (getParentActivity() == null) return;
                 String[] modes = new String[]{"O\u02bbchiq", "Lotin \u2192 Kirill", "Kirill \u2192 Lotin", "Yangi alifbo (\u00f6, \u011f, \u015f, \u00e7)"};
                 int cur = com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitMode();
-                new AlertDialog.Builder(getParentActivity(), getResourceProvider())
-                    .setTitle("Obsidian Tarjima")
-                    .setSingleChoiceItems(modes, cur, (d, which) -> {
-                        com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.setUzbekTranslitMode(which);
-                        com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.setUzbekTranslitEnabled(which != 0);
-                        d.dismiss();
-                    })
-                    .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-                    .show();
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+                builder.setTitle("Obsidian Tarjima");
+                LinearLayout container = new LinearLayout(getParentActivity());
+                container.setOrientation(LinearLayout.VERTICAL);
+                final AlertDialog[] dialogRef = new AlertDialog[1];
+                for (int i = 0; i < modes.length; i++) {
+                    final int modeIndex = i;
+                    org.telegram.ui.Cells.RadioColorCell cell = new org.telegram.ui.Cells.RadioColorCell(getParentActivity(), getResourceProvider());
+                    cell.setPadding(org.telegram.messenger.AndroidUtilities.dp(4), 0, org.telegram.messenger.AndroidUtilities.dp(4), 0);
+                    cell.setBackground(Theme.getSelectorDrawable(false, getResourceProvider()));
+                    cell.setTextAndValue(modes[i], i == cur);
+                    cell.setOnClickListener(itemView -> {
+                        cell.setChecked(true, true);
+                        com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.setUzbekTranslitMode(modeIndex);
+                        com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.setUzbekTranslitEnabled(modeIndex != 0);
+                        if (dialogRef[0] != null) dialogRef[0].dismiss();
+                    });
+                    container.addView(cell, org.telegram.ui.Components.LayoutHelper.createLinear(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT));
+                }
+                builder.setView(container);
+                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+                dialogRef[0] = builder.show();
             });
             updateTranslateItemVisibility();
             headerItem.lazilyAddSubItem(to_beginning, R.drawable.msg_to_beginning, LocaleController.getString(R.string.ToBeginning));
