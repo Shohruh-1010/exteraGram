@@ -72,6 +72,9 @@ jobs:
           ./gradlew :TMessagesProj:generateAppIcons --stacktrace
 
       - name: Build Obsidian APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           chmod +x gradlew
           TASK="${{ github.event.inputs.build_type || 'FullAfatDebug' }}"
