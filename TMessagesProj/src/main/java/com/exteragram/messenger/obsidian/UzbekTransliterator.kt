@@ -26,6 +26,28 @@ object UzbekTransliterator {
         return if (isCyrillic(text)) cyrillicToLatin(text) else latinToCyrillic(text)
     }
 
+    @JvmStatic
+    fun applyMode(text: String, mode: Int): String {
+        if (text.isEmpty() || mode == 0) return text
+        return when (mode) {
+            1 -> latinToCyrillic(text)
+            2 -> cyrillicToLatin(text)
+            3 -> toNewAlphabet(text)
+            else -> text
+        }
+    }
+
+    fun toNewAlphabet(text: String): String {
+        var s = if (isCyrillic(text)) cyrillicToLatin(text) else text
+        s = s.replace(O_UPPER_REGEX, "Ö")
+            .replace(O_LOWER_REGEX, "ö")
+            .replace(G_UPPER_REGEX, "Ğ")
+            .replace(G_LOWER_REGEX, "ğ")
+            .replace("SH", "Ş").replace("Sh", "Ş").replace("sh", "ş")
+            .replace("CH", "Ç").replace("Ch", "Ç").replace("ch", "ç")
+        return s
+    }
+
     fun cyrillicToLatin(text: String): String {
         val sb = StringBuilder(text.length + 16)
         var i = 0

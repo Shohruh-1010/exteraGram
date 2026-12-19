@@ -4456,6 +4456,12 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     public void sendMessage(SendMessageParams sendMessageParams) {
         final SendMessageParams fObsParams = sendMessageParams;
         if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptSendMessage(fObsParams, () -> sendMessage(fObsParams))) { return; }
+        if (fObsParams != null && fObsParams.message != null && com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitEnabled()) {
+            int _obsMode = com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitMode();
+            if (_obsMode != 0) {
+                fObsParams.message = com.exteragram.messenger.obsidian.UzbekTransliterator.applyMode(fObsParams.message, _obsMode);
+            }
+        }
         SendMessageParams modifiedParams = hooks.executeSendMessageHook(currentAccount, sendMessageParams);
         if (modifiedParams != null) {
             sendMessageParams = modifiedParams;

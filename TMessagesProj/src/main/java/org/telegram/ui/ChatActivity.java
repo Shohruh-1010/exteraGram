@@ -4853,6 +4853,20 @@ public class ChatActivity extends BaseFragment implements
                 headerItem.lazilyAddSubItem(boost_group, R.drawable.boosts, getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
             }
             translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));
+            headerItem.lazilyAddSubItem(991001, R.drawable.msg_translate, "Obsidian Tarjima").setOnClickListener(v -> {
+                if (headerItem != null) headerItem.closeSubMenu();
+                String[] modes = new String[]{"O\u02bbchiq", "Lotin \u2192 Kirill", "Kirill \u2192 Lotin", "Yangi alifbo (\u00f6, \u011f, \u015f, \u00e7)"};
+                int cur = com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.getUzbekTranslitMode();
+                new AlertDialog.Builder(getParentActivity(), getResourceProvider())
+                    .setTitle("Obsidian Tarjima")
+                    .setSingleChoiceItems(modes, cur, (d, which) -> {
+                        com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.setUzbekTranslitMode(which);
+                        com.exteragram.messenger.obsidian.ObsidianConfig.INSTANCE.setUzbekTranslitEnabled(which != 0);
+                        d.dismiss();
+                    })
+                    .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                    .show();
+            });
             updateTranslateItemVisibility();
             headerItem.lazilyAddSubItem(to_beginning, R.drawable.msg_to_beginning, LocaleController.getString(R.string.ToBeginning));
 

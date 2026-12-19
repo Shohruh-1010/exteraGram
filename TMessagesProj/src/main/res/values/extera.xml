@@ -12,7 +12,7 @@
 -->
 
 <resources>
-    <string name="ObsidianAppName" translatable="false">exteraGram</string>
+    <string name="ObsidianAppName" translatable="false">Obsidian</string>
     <string name="Preferences">Obsidian Preferences</string>
 
     <!-- Main Menu -->

@@ -1,0 +1,916 @@
+﻿=== 1. OBSIDIAN FAYLLAR ===
+TMessagesProj\src\main\java\com\exteragram\messenger\obsidian\GlassTouchEngine.kt
+TMessagesProj\src\main\java\com\exteragram\messenger\obsidian\ObsidianConfig.kt
+TMessagesProj\src\main\java\com\exteragram\messenger\obsidian\ObsidianSecurity.kt
+TMessagesProj\src\main\java\com\exteragram\messenger\obsidian\ObsidianSettingsActivity.kt
+TMessagesProj\src\main\java\com\exteragram\messenger\obsidian\UzbekTransliterator.kt
+
+=== 2. HOOKLAR VA EXTERA SOZLAMALAR CHAQRUVI ===
+TMessagesProj/src/main/java/com/exteragram/messenger/ai/AiConfig.kt:28:import com.exteragram.messenger.preferences as exteraPreferences
+TMessagesProj/src/main/java/com/exteragram/messenger/ai/AiConfig.kt:97:    exteraPreferences.getBoolean(REPLACE_TELEGRAM_EDITOR_KEY, !UserConfig.getInstance(account).isPremium)
+TMessagesProj/src/main/java/com/exteragram/messenger/ai/AiConfig.kt:103:    exteraPreferences.getBoolean(REPLACE_TELEGRAM_SUMMARIES_KEY, !UserConfig.getInstance(account).isPremium)
+TMessagesProj/src/main/java/com/exteragram/messenger/ai/AiConfig.kt:122:    if (exteraPreferences.contains(LEGACY_SELECTED_SERVICE_KEY)) {
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:19:import com.exteragram.messenger.preferences as exteraPreferences
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:68:    override fun fetch(key: String, default: Boolean) = exteraPreferences.getBoolean(key, default)
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:74:    override fun fetch(key: String, default: Int) = exteraPreferences.getInt(key, default)
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:84:    override fun fetch(key: String, default: Int) = sanitize(exteraPreferences.getInt(key, default))
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:91:        exteraPreferences.getFloat(key, default)
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:93:        try { exteraPreferences.getInt(key, default.toInt()).toFloat() } catch (_: Exception) { default }
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:100:    override fun fetch(key: String, default: Long) = exteraPreferences.getLong(key, default)
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:106:    override fun fetch(key: String, default: String) = exteraPreferences.getString(key, default) ?: default
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:112:    override fun fetch(key: String, default: String?) = exteraPreferences.getString(key, default)
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:118:    override fun fetch(key: String, default: Set<String>) = exteraPreferences.getStringSet(key, default) ?: default
+TMessagesProj/src/main/java/com/exteragram/messenger/config/PrefClasses.kt:129:        val id = exteraPreferences.getInt(key, default.prefId)
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/MainPreferencesActivity.kt:38:class MainPreferencesActivity : BasePreferencesActivity() {
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/MainPreferencesActivity.kt:72:        items.add(UItem.asHeader("Obsidian"))
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/MainPreferencesActivity.kt:73:        items.add(uButton(PreferenceItem.OBSIDIAN_CATEGORY, "Obsidian Sozlamalari", R.drawable.msg_secret, showDivider = false, linkAlias = "obsidian"))
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/MainPreferencesActivity.kt:90:            PreferenceItem.OBSIDIAN_CATEGORY -> presentFragment(com.exteragram.messenger.obsidian.ObsidianSettingsActivity())
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/OtherPreferencesActivity.kt:141:                        reason = "Obsidian"
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/utils/SettingsRegistry.java:27:import com.exteragram.messenger.preferences.MainPreferencesActivity;
+TMessagesProj/src/main/java/com/exteragram/messenger/preferences/utils/SettingsRegistry.java:63:            Map.entry(MainPreferencesActivity.class, R.drawable.extera_outline),
+TMessagesProj/src/main/java/com/exteragram/messenger/utils/IntentsController.kt:29:import com.exteragram.messenger.preferences.MainPreferencesActivity
+TMessagesProj/src/main/java/com/exteragram/messenger/utils/IntentsController.kt:62:                LaunchActivity.instance.presentFragment(MainPreferencesActivity())
+TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java:4306:        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptDocumentOpen(fObsMsg, fObsAct, () -> openDocument(fObsMsg, fObsAct, fObsFrag))) { return; }
+TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java:4458:        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptSendMessage(fObsParams, () -> sendMessage(fObsParams))) { return; }
+TMessagesProj/src/main/java/org/telegram/messenger/browser/Browser.java:373:        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptUrlOpen(context, fObsUri, () -> openUrl(context, fObsUri, fObsAllowCustom, fObsTryTelegraph, forceNotInternalForApps, inCaseLoading, browser, allowIntent, allowInAppBrowser, forceRequest, keepWebAuthTokens))) { return; }
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:1550:        com.exteragram.messenger.obsidian.GlassTouchEngine.onSlideAnimationEnd(backAnimation);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:1609:        com.exteragram.messenger.obsidian.GlassTouchEngine.onBackStart(this);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:1843:        com.exteragram.messenger.obsidian.GlassTouchEngine.onBackProgress(t);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:1892:            com.exteragram.messenger.obsidian.GlassTouchEngine.onBackEnd(this, backAnimation);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:1932:            com.exteragram.messenger.obsidian.GlassTouchEngine.onBackEnd(this, backAnimation);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:2009:        com.exteragram.messenger.obsidian.GlassTouchEngine.onBackEnd(this, backAnimation);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:3032:            com.exteragram.messenger.obsidian.GlassTouchEngine.onTransition(getLastFragment(), false);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java:3505:                com.exteragram.messenger.obsidian.GlassTouchEngine.onTransition(previousFragment, true);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java:955:            com.exteragram.messenger.obsidian.GlassTouchEngine.onPopupShow(getContentView(), false, false);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarPopupWindow.java:1131:        com.exteragram.messenger.obsidian.GlassTouchEngine.onPopupShow(getContentView(), false, false);
+TMessagesProj/src/main/java/org/telegram/ui/ActionBar/AlertDialog.java:401:        com.exteragram.messenger.obsidian.GlassTouchEngine.onPopupShow(containerView, true, fullscreenContainerView != null);
+TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java:22197:        com.exteragram.messenger.obsidian.GlassTouchEngine.onMessageChecked(this, checked, allChecked, animated);
+TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java:3426:        com.exteragram.messenger.obsidian.GlassTouchEngine.onDialogChecked(this, checked, animated);
+TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java:14198:        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptShareMyContact(getParentActivity(), () -> shareMyContact(fObsType, fObsMsgObj))) {
+TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java:7076:            com.exteragram.messenger.obsidian.GlassTouchEngine.onFolderSwitch(viewPages[a]);
+TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java:9854:            com.exteragram.messenger.obsidian.GlassTouchEngine.onActivityTouch(this, ev);
+TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java:9864:        if (com.exteragram.messenger.obsidian.ObsidianSecurity.interceptStartActivity(this, fObsIntent, () -> super.startActivityForResult(fObsIntent, fObsReq, fObsOpts))) {
+TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java:915:                    com.exteragram.messenger.obsidian.GlassTouchEngine.onTabsBack(viewPager);
+TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java:1014:            com.exteragram.messenger.obsidian.GlassTouchEngine.onTabSelected(viewPager, position, viewPager.getCurrentPosition(), viewPager.isTouch(), animated);
+TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java:163:import com.exteragram.messenger.preferences.MainPreferencesActivity;
+TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java:4823:                presentFragment(new MainPreferencesActivity());
+TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java:70:import com.exteragram.messenger.preferences.MainPreferencesActivity;
+TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java:995:                presentSettingFragment(new MainPreferencesActivity());
+
+=== 3. TARJIMON VA CONFIG KODLARI ===
+GlassTouchEngine.kt:39: object GlassTouchEngine : Choreographer.FrameCallback {
+GlassTouchEngine.kt:199: fun step(now: Long, heavy: Boolean): Boolean
+GlassTouchEngine.kt:200: fun stop()
+GlassTouchEngine.kt:266: fun clearEffect(view: View?) {
+GlassTouchEngine.kt:277: fun applyGlass(view: View, k: Float) {
+GlassTouchEngine.kt:382: fun onActivityTouch(activity: Activity, event: MotionEvent) {
+GlassTouchEngine.kt:625: fun a(v: Int) = min(255, (v * k).toInt())
+GlassTouchEngine.kt:693: fun onTransition(fragment: BaseFragment?, backward: Boolean) {
+GlassTouchEngine.kt:763: fun onBackStart(layout: ActionBarLayout) {
+GlassTouchEngine.kt:782: fun onBackProgress(progress: Float) {
+GlassTouchEngine.kt:787: fun onBackEnd(layout: ActionBarLayout, cancelled: Boolean) {
+GlassTouchEngine.kt:816: fun onSlideAnimationEnd(cancelled: Boolean) {
+GlassTouchEngine.kt:831: fun onTabSelected(pager: View?, position: Int, currentPos: Int, isTouch: Boolean, animated: Boolean) {
+GlassTouchEngine.kt:840: fun onTabsBack(pager: View?) {
+GlassTouchEngine.kt:857: fun onFolderSwitch(incomingPage: View?) {
+GlassTouchEngine.kt:865: fun onPopupShow(contentView: View?, isDialog: Boolean, isFullscreen: Boolean) {
+GlassTouchEngine.kt:896: fun onDialogChecked(cell: DialogCell, checked: Boolean, animated: Boolean) {
+GlassTouchEngine.kt:921: fun onMessageChecked(cell: ChatMessageCell, checked: Boolean, allChecked: Boolean, animated: Boolean) {
+GlassTouchEngine.kt:1223: fun destroy() {
+GlassTouchEngine.kt:1284: fun startFade() {
+ObsidianConfig.kt:7: object ObsidianConfig {
+ObsidianConfig.kt:233: fun ghostEnabledCount(): Int {
+ObsidianConfig.kt:243: fun setAllGhostFlags(enabled: Boolean) {
+ObsidianSecurity.kt:40: object ObsidianSecurity {
+ObsidianSecurity.kt:92: fun setCurrentActivity(activity: Activity?) {
+ObsidianSecurity.kt:107: fun isBypassActive(): Boolean = SystemClock.uptimeMillis() < allowUntilMs
+ObsidianSecurity.kt:109: fun grantBypass(seconds: Double = 3.0) {
+ObsidianSecurity.kt:116: fun interceptDocumentOpen(message: MessageObject?, activity: Activity?, onProceed: Runnable): Boolean {
+ObsidianSecurity.kt:141: fun interceptStartActivity(context: Context?, intent: Intent?, onProceed: Runnable): Boolean {
+ObsidianSecurity.kt:190: fun scanApkPermissions(apkPath: String): ApkScanResult {
+ObsidianSecurity.kt:245: fun interceptUrlOpen(context: Context?, uri: Uri?, onProceed: Runnable): Boolean {
+ObsidianSecurity.kt:323: fun interceptSendMessage(params: SendMessagesHelper.SendMessageParams?, onProceed: Runnable): Boolean {
+ObsidianSecurity.kt:362: fun interceptShareMyContact(activity: Activity?, onProceed: Runnable): Boolean {
+ObsidianSecurity.kt:474: fun showConfirmDialog(
+ObsidianSettingsActivity.kt:218: fun bind(iconKind: Int, title: String, value: String? = null, showDivider: Boolean) {
+ObsidianSettingsActivity.kt:330: class ObsidianSettingsActivity : BaseFragment() {
+ObsidianSettingsActivity.kt:468: class ObsidianGhostActivity : BaseFragment() {
+ObsidianSettingsActivity.kt:707: class ObsidianSpyActivity : BaseFragment() {
+ObsidianSettingsActivity.kt:904: class ObsidianAntiScamActivity : BaseFragment() {
+ObsidianSettingsActivity.kt:1037: class ObsidianGlassActivity : BaseFragment() {
+UzbekTransliterator.kt:3: object UzbekTransliterator {
+UzbekTransliterator.kt:15: fun isCyrillic(text: String): Boolean {
+UzbekTransliterator.kt:25: fun toggle(text: String): String {
+UzbekTransliterator.kt:29: fun cyrillicToLatin(text: String): String {
+UzbekTransliterator.kt:97: fun latinToCyrillic(text: String): String {
+--- ObsidianConfig.kt ---
+1: package com.exteragram.messenger.obsidian
+2: 
+3: import android.content.Context
+4: import android.content.SharedPreferences
+5: import org.telegram.messenger.ApplicationLoader
+6: 
+7: object ObsidianConfig {
+8:     const val RELEASE_CHANNEL_USERNAME = "Obsidian_release"
+9:     const val RELEASE_CHANNEL_URL = "https://t.me/Obsidian_release"
+10:     const val NEWS_CHANNEL_USERNAME = "obsidian_hq"
+11:     const val NEWS_CHANNEL_URL = "https://t.me/obsidian_hq"
+12: 
+13:     private val prefs: SharedPreferences by lazy {
+14:         ApplicationLoader.applicationContext.getSharedPreferences("obsidian_config", Context.MODE_PRIVATE)
+15:     }
+16: 
+17:     // --- Anti-Scam Qalqon 1.3 ---
+18:     var antiScamEnabled: Boolean
+19:         get() = prefs.getBoolean("anti_scam", true)
+20:         set(v) = prefs.edit().putBoolean("anti_scam", v).apply()
+21: 
+22:     var protectApk: Boolean
+23:         get() = prefs.getBoolean("protect_apk", true)
+24:         set(v) = prefs.edit().putBoolean("protect_apk", v).apply()
+25: 
+26:     var protectLinks: Boolean
+27:         get() = prefs.getBoolean("protect_links", true)
+28:         set(v) = prefs.edit().putBoolean("protect_links", v).apply()
+29: 
+30:     var block777000: Boolean
+31:         get() = prefs.getBoolean("block_777000", true)
+32:         set(v) = prefs.edit().putBoolean("block_777000", v).apply()
+33: 
+34:     var protectContact: Boolean
+35:         get() = prefs.getBoolean("protect_contact", true)
+36:         set(v) = prefs.edit().putBoolean("protect_contact", v).apply()
+37: 
+38:     var socialWarning: Boolean
+39:         get() = prefs.getBoolean("social_warning", true)
+40:         set(v) = prefs.edit().putBoolean("social_warning", v).apply()
+41: 
+42:     var customWhitelist: String
+43:         get() = prefs.getString("custom_whitelist", "uzum.uz, gov.uz, my.gov.uz") ?: "uzum.uz, gov.uz, my.gov.uz"
+44:         set(v) = prefs.edit().putString("custom_whitelist", v).apply()
+45: 
+46:     // --- Glass Touch 1.0 ---
+47:     var pressEnabled: Boolean
+48:         get() = prefs.getBoolean("press_enabled", true)
+49:         set(v) = prefs.edit().putBoolean("press_enabled", v).apply()
+50: 
+51:     var pressStyle: Int
+52:         get() = prefs.getInt("press_style", 1)
+53:         set(v) = prefs.edit().putInt("press_style", v).apply()
+54: 
+55:     var pressDepth: Int
+56:         get() = prefs.getInt("press_depth", 1)
+57:         set(v) = prefs.edit().putInt("press_depth", v).apply()
+58: 
+59:     var hapticLevel: Int
+60:         get() = prefs.getInt("haptic_level", 1)
+61:         set(v) = prefs.edit().putInt("haptic_level", v).apply()
+62: 
+63:     var pressButtons: Boolean
+64:         get() = prefs.getBoolean("press_buttons", true)
+65:         set(v) = prefs.edit().putBoolean("press_buttons", v).apply()
+66: 
+67:     var pressLists: Boolean
+68:         get() = prefs.getBoolean("press_lists", true)
+69:         set(v) = prefs.edit().putBoolean("press_lists", v).apply()
+70: 
+71:     var pressTiles: Boolean
+72:         get() = prefs.getBoolean("press_tiles", true)
+73:         set(v) = prefs.edit().putBoolean("press_tiles", v).apply()
+74: 
+75:     var pressTabbar: Boolean
+76:         get() = prefs.getBoolean("press_tabbar", true)
+77:         set(v) = prefs.edit().putBoolean("press_tabbar", v).apply()
+78: 
+79:     var pressMenuItems: Boolean
+80:         get() = prefs.getBoolean("press_menu_items", true)
+81:         set(v) = prefs.edit().putBoolean("press_menu_items", v).apply()
+82: 
+83:     var pressInputs: Boolean
+84:         get() = prefs.getBoolean("press_inputs", true)
+85:         set(v) = prefs.edit().putBoolean("press_inputs", v).apply()
+86: 
+87:     var lensEnabled: Boolean
+88:         get() = prefs.getBoolean("lens_enabled", true)
+89:         set(v) = prefs.edit().putBoolean("lens_enabled", v).apply()
+90: 
+91:     var lensFollow: Boolean
+92:         get() = prefs.getBoolean("lens_follow", true)
+93:         set(v) = prefs.edit().putBoolean("lens_follow", v).apply()
+94: 
+95:     var shineEnabled: Boolean
+96:         get() = prefs.getBoolean("shine_enabled", true)
+97:         set(v) = prefs.edit().putBoolean("shine_enabled", v).apply()
+98: 
+99:     var shineLevel: Int
+100:         get() = prefs.getInt("shine_level", 1)
+101:         set(v) = prefs.edit().putInt("shine_level", v).apply()
+102: 
+103:     var selectEnabled: Boolean
+104:         get() = prefs.getBoolean("select_enabled", true)
+105:         set(v) = prefs.edit().putBoolean("select_enabled", v).apply()
+106: 
+107:     var selectAnim: Int
+108:         get() = prefs.getInt("select_anim", 3)
+109:         set(v) = prefs.edit().putInt("select_anim", v).apply()
+110: 
+111:     var selectHaptic: Boolean
+112:         get() = prefs.getBoolean("select_haptic", true)
+113:         set(v) = prefs.edit().putBoolean("select_haptic", v).apply()
+114: 
+115:     var selectChats: Boolean
+116:         get() = prefs.getBoolean("select_chats", true)
+117:         set(v) = prefs.edit().putBoolean("select_chats", v).apply()
+118: 
+119:     var transEnabled: Boolean
+120:         get() = prefs.getBoolean("trans_enabled", true)
+121:         set(v) = prefs.edit().putBoolean("trans_enabled", v).apply()
+122: 
+123:     var transOpen: Boolean
+124:         get() = prefs.getBoolean("trans_open", true)
+125:         set(v) = prefs.edit().putBoolean("trans_open", v).apply()
+126: 
+127:     var transClose: Boolean
+128:         get() = prefs.getBoolean("trans_close", true)
+129:         set(v) = prefs.edit().putBoolean("trans_close", v).apply()
+130: 
+131:     var transStyle: Int
+132:         get() = prefs.getInt("trans_style", 0)
+133:         set(v) = prefs.edit().putInt("trans_style", v).apply()
+134: 
+135:     var transLevel: Int
+136:         get() = prefs.getInt("trans_level", 1)
+137:         set(v) = prefs.edit().putInt("trans_level", v).apply()
+138: 
+139:     var glassType: Int
+140:         get() = prefs.getInt("glass_type", 2)
+141:         set(v) = prefs.edit().putInt("glass_type", v).apply()
+142: 
+143:     var glassLevel: Int
+144:         get() = prefs.getInt("glass_level", 1)
+145:         set(v) = prefs.edit().putInt("glass_level", v).apply()
+146: 
+147:     var backFollow: Boolean
+148:         get() = prefs.getBoolean("back_follow", true)
+149:         set(v) = prefs.edit().putBoolean("back_follow", v).apply()
+150: 
+151:     var backScale: Boolean
+152:         get() = prefs.getBoolean("back_scale", true)
+153:         set(v) = prefs.edit().putBoolean("back_scale", v).apply()
+154: 
+155:     var fastBack: Boolean
+156:         get() = prefs.getBoolean("fast_back", false)
+157:         set(v) = prefs.edit().putBoolean("fast_back", v).apply()
+158: 
+159:     var tabSwitch: Boolean
+160:         get() = prefs.getBoolean("tab_switch", true)
+161:         set(v) = prefs.edit().putBoolean("tab_switch", v).apply()
+162: 
+163:     var folderSwitch: Boolean
+164:         get() = prefs.getBoolean("folder_switch", true)
+165:         set(v) = prefs.edit().putBoolean("folder_switch", v).apply()
+166: 
+167:     var menusEnabled: Boolean
+168:         get() = prefs.getBoolean("menus_enabled", true)
+169:         set(v) = prefs.edit().putBoolean("menus_enabled", v).apply()
+170: 
+171:     var menuBlur: Boolean
+172:         get() = prefs.getBoolean("menu_blur", true)
+173:         set(v) = prefs.edit().putBoolean("menu_blur", v).apply()
+174: 
+175:     var dialogsEnabled: Boolean
+176:         get() = prefs.getBoolean("dialogs_enabled", true)
+177:         set(v) = prefs.edit().putBoolean("dialogs_enabled", v).apply()
+178: 
+179:     var dialogZoom: Boolean
+180:         get() = prefs.getBoolean("dialog_zoom", true)
+--- ObsidianSecurity.kt ---
+1: package com.exteragram.messenger.obsidian
+2: 
+3: import android.app.Activity
+4: import android.app.AlertDialog
+5: import android.content.Context
+6: import android.content.ContextWrapper
+7: import android.content.Intent
+8: import android.content.pm.PackageManager
+9: import android.graphics.Color
+10: import android.graphics.Typeface
+11: import android.graphics.drawable.ColorDrawable
+12: import android.graphics.drawable.Drawable
+13: import android.graphics.drawable.GradientDrawable
+14: import android.graphics.drawable.LayerDrawable
+15: import android.net.Uri
+16: import android.os.SystemClock
+17: import android.text.Editable
+18: import android.text.InputType
+19: import android.text.TextWatcher
+20: import android.util.TypedValue
+21: import android.view.Gravity
+22: import android.view.View
+23: import android.view.ViewGroup
+24: import android.view.animation.DecelerateInterpolator
+25: import android.widget.EditText
+26: import android.widget.LinearLayout
+27: import android.widget.TextView
+28: import android.widget.Toast
+29: import org.telegram.messenger.AndroidUtilities
+30: import org.telegram.messenger.ApplicationLoader
+31: import org.telegram.messenger.FileLoader
+32: import org.telegram.messenger.MessageObject
+33: import org.telegram.messenger.SendMessagesHelper
+34: import org.telegram.messenger.UserConfig
+35: import java.io.File
+36: import java.net.IDN
+37: import java.net.URI
+38: import java.util.Locale
+39: 
+40: object ObsidianSecurity {
+41:     private const val CONFIRM_WORD = "tasdiqlayman"
+42: 
+43:     private val DANGEROUS_EXTS = listOf(".apk", ".xapk", ".apkm", ".apks", ".exe", ".bat", ".sh")
+44:     private val APK_MIME_TYPES = listOf("application/vnd.android.package-archive", "application/x-authorware-bin")
+45: 
+46:     private val CRITICAL_PERMS = linkedMapOf(
+47:         "android.permission.READ_SMS" to "SMS-kodlarni oÊ»qish (READ_SMS)",
+48:         "android.permission.RECEIVE_SMS" to "Kelgan SMS-kodlarni tutish (RECEIVE_SMS)",
+49:         "android.permission.SEND_SMS" to "Pullik SMS yuborish (SEND_SMS)",
+50:         "android.permission.BIND_ACCESSIBILITY_SERVICE" to "Ekranni toÊ»liq boshqarish (Accessibility)",
+51:         "android.permission.SYSTEM_ALERT_WINDOW" to "Boshqa ilovalar ustidan oyna chiqarish",
+52:         "android.permission.REQUEST_INSTALL_PACKAGES" to "Yashirincha boshqa APK oÊ»rnatish"
+53:     )
+54: 
+55:     private val SENSITIVE_PERMS = linkedMapOf(
+56:         "android.permission.READ_CONTACTS" to "Kontaktlarni oÊ»qish",
+57:         "android.permission.READ_CALL_LOG" to "QoÊ»ngÊ»iroqlar tarixini oÊ»qish",
+58:         "android.permission.CAMERA" to "Kameraga kirish",
+59:         "android.permission.RECORD_AUDIO" to "Mikrofon orqali ovoz yozish"
+60:     )
+61: 
+62:     private val PHISHING_KEYWORDS = listOf(
+63:         "ovoz", "golos", "vote", "aksiya", "bonus", "sovrin", "yutuq",
+64:         "konkurs", "verify", "tasdiq", "login", "signin", "auth",
+65:         "uzcard", "humo", "payme", "click", "telegram", "premium",
+66:         "tekin", "gift", "podarok", "airdrop", "claim", "wallet"
+67:     )
+68: 
+69:     private val SOCIAL_DOMAINS = listOf(
+70:         "instagram.com", "tiktok.com", "vm.tiktok.com", "vt.tiktok.com",
+71:         "youtube.com", "youtu.be", "m.youtube.com", "pinterest.com", "pin.it",
+72:         "t.me", "telegram.me", "telegram.org"
+73:     )
+74: 
+75:     data class ApkScanResult(
+76:         val scanned: Boolean,
+77:         val packageName: String,
+78:         val critical: List<String>,
+79:         val sensitive: List<String>
+80:     )
+81: 
+82:     @Volatile private var allowUntilMs: Long = 0L
+83:     @Volatile private var dialogOpen: Boolean = false
+84:     @Volatile private var lastApkName: String = ""
+85:     @Volatile private var lastApkScan: ApkScanResult? = null
+86:     @Volatile private var lastApkTimeMs: Long = 0L
+87:     @Volatile private var lastWarnHost: String = ""
+88:     @Volatile private var lastWarnTimeMs: Long = 0L
+89:     @Volatile private var last777TimeMs: Long = 0L
+90:     @Volatile private var activeActivityRef: java.lang.ref.WeakReference<Activity>? = null
+91: 
+92:     fun setCurrentActivity(activity: Activity?) {
+93:         if (activity != null) {
+94:             activeActivityRef = java.lang.ref.WeakReference(activity)
+95:         }
+96:     }
+97: 
+98:     private fun resolveActivity(context: Context?): Activity? {
+99:         var ctx = context
+100:         while (ctx is ContextWrapper) {
+101:             if (ctx is Activity) return ctx
+102:             ctx = ctx.baseContext
+103:         }
+104:         return activeActivityRef?.get()
+105:     }
+106: 
+107:     fun isBypassActive(): Boolean = SystemClock.uptimeMillis() < allowUntilMs
+108: 
+109:     fun grantBypass(seconds: Double = 3.0) {
+110:         allowUntilMs = SystemClock.uptimeMillis() + (seconds * 1000).toLong()
+111:     }
+112: 
+113:     // --- 1. APK VA XAVFLI FAYLLAR HIMOYASI ---
+114: 
+115:     @JvmStatic
+116:     fun interceptDocumentOpen(message: MessageObject?, activity: Activity?, onProceed: Runnable): Boolean {
+117:         if (!ObsidianConfig.antiScamEnabled || !ObsidianConfig.protectApk || isBypassActive() || message == null) {
+118:             return false
+119:         }
+120:         val fname = try {
+121:             message.documentName ?: message.fileName ?: ""
+122:         } catch (_: Throwable) {
+123:             ""
+124:         }
+125:         val low = fname.lowercase(Locale.ROOT).trim()
+126:         if (DANGEROUS_EXTS.none { low.endsWith(it) }) return false
+127: 
+128:         val apkPath = resolveMessageFilePath(message)
+129:         val scan = scanApkPermissions(apkPath)
+130:         lastApkName = fname
+131:         lastApkScan = scan
+132:         lastApkTimeMs = SystemClock.uptimeMillis()
+133: 
+134:         if (!dialogOpen) {
+135:             presentApkDialog(activity ?: resolveActivity(null), fname, scan, onProceed)
+136:         }
+137:         return true
+138:     }
+139: 
+140:     @JvmStatic
+141:     fun interceptStartActivity(context: Context?, intent: Intent?, onProceed: Runnable): Boolean {
+142:         if (!ObsidianConfig.antiScamEnabled || !ObsidianConfig.protectApk || isBypassActive() || intent == null) {
+143:             return false
+144:         }
+145:         val action = intent.action ?: ""
+146:         if (action != Intent.ACTION_VIEW && action != "android.intent.action.INSTALL_PACKAGE") {
+147:             return false
+148:         }
+149:         val mime = (intent.type ?: "").lowercase(Locale.ROOT).trim()
+150:         val dataStr = intent.dataString ?: ""
+151:         val lowData = dataStr.lowercase(Locale.ROOT)
+152:         val isApk = mime in APK_MIME_TYPES ||
+153:                 DANGEROUS_EXTS.any { lowData.endsWith(it) || lowData.contains("$it?") } ||
+154:                 action == "android.intent.action.INSTALL_PACKAGE"
+155:         if (!isApk) return false
+156: 
+157:         val recent = (SystemClock.uptimeMillis() - lastApkTimeMs) < 3000L
+158:         var fname = if (recent && lastApkName.isNotEmpty()) lastApkName else ""
+159:         var scan = if (recent) lastApkScan else null
+160: 
+161:         if (fname.isEmpty() && dataStr.isNotEmpty()) {
+162:             fname = dataStr.substringBefore("?").substringAfterLast("/", "NomaÊ¼lum.apk").ifEmpty { "NomaÊ¼lum.apk" }
+163:         }
+164:         if (fname.isEmpty()) fname = "NomaÊ¼lum.apk"
+165:         if (scan == null && dataStr.startsWith("file://")) {
+166:             scan = scanApkPermissions(dataStr.removePrefix("file://"))
+167:         }
+168: 
+169:         if (!dialogOpen) {
+170:             presentApkDialog(resolveActivity(context), fname, scan, onProceed)
+171:         }
+172:         return true
+173:     }
+174: 
+175:     private fun resolveMessageFilePath(message: MessageObject): String {
+176:         return try {
+177:             val mo = message.messageOwner
+178:             if (mo != null && !mo.attachPath.isNullOrEmpty() && File(mo.attachPath).exists()) {
+179:                 return mo.attachPath
+180:             }
+--- ObsidianSettingsActivity.kt ---
+1: package com.exteragram.messenger.obsidian
+2: 
+3: import android.content.Context
+4: import android.graphics.Canvas
+5: import android.graphics.Color
+6: import android.graphics.ColorFilter
+7: import android.graphics.Paint
+8: import android.graphics.Path
+9: import android.graphics.PixelFormat
+10: import android.graphics.RectF
+11: import android.graphics.Typeface
+12: import android.graphics.drawable.Drawable
+13: import android.graphics.drawable.GradientDrawable
+14: import android.text.InputType
+15: import android.util.TypedValue
+16: import android.view.Gravity
+17: import android.view.View
+18: import android.view.ViewGroup
+19: import android.widget.EditText
+20: import android.widget.FrameLayout
+21: import android.widget.ImageView
+22: import android.widget.LinearLayout
+23: import android.widget.SeekBar
+24: import android.widget.TextView
+25: import androidx.recyclerview.widget.LinearLayoutManager
+26: import androidx.recyclerview.widget.RecyclerView
+27: import org.telegram.messenger.AndroidUtilities
+28: import org.telegram.messenger.R
+29: import org.telegram.messenger.browser.Browser
+30: import org.telegram.ui.ActionBar.ActionBar
+31: import org.telegram.ui.ActionBar.AlertDialog
+32: import org.telegram.ui.ActionBar.BaseFragment
+33: import org.telegram.ui.ActionBar.Theme
+34: import org.telegram.ui.Cells.HeaderCell
+35: import org.telegram.ui.Cells.ShadowSectionCell
+36: import org.telegram.ui.Cells.TextCheckCell
+37: import org.telegram.ui.Cells.TextInfoPrivacyCell
+38: import org.telegram.ui.Cells.TextSettingsCell
+39: import org.telegram.ui.Components.LayoutHelper
+40: import org.telegram.ui.Components.RecyclerListView
+41: 
+42: internal fun applyObsidianCardStyle(view: View, top: Boolean, bottom: Boolean) {
+43:     val r = AndroidUtilities.dp(16f).toFloat()
+44:     view.background = GradientDrawable().apply {
+45:         shape = GradientDrawable.RECTANGLE
+46:         setColor(Theme.getColor(Theme.key_windowBackgroundWhite))
+47:         cornerRadii = floatArrayOf(
+48:             if (top) r else 0f, if (top) r else 0f,
+49:             if (top) r else 0f, if (top) r else 0f,
+50:             if (bottom) r else 0f, if (bottom) r else 0f,
+51:             if (bottom) r else 0f, if (bottom) r else 0f
+52:         )
+53:     }
+54:     view.clipToOutline = true
+55:     val lp = (view.layoutParams as? RecyclerView.LayoutParams) ?: RecyclerView.LayoutParams(
+56:         ViewGroup.LayoutParams.MATCH_PARENT,
+57:         ViewGroup.LayoutParams.WRAP_CONTENT
+58:     )
+59:     val h = AndroidUtilities.dp(12f)
+60:     lp.setMargins(h, 0, h, if (bottom) AndroidUtilities.dp(4f) else 0)
+61:     view.layoutParams = lp
+62: }
+63: 
+64: private class ObsidianIconDrawable(private val kind: Int, color: Int) : Drawable() {
+65:     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+66:         style = Paint.Style.STROKE
+67:         strokeWidth = 1.9f
+68:         strokeCap = Paint.Cap.ROUND
+69:         strokeJoin = Paint.Join.ROUND
+70:         this.color = color
+71:     }
+72:     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+73:         style = Paint.Style.FILL
+74:         this.color = color
+75:     }
+76:     private val path = Path()
+77:     private val rect = RectF()
+78: 
+79:     override fun draw(canvas: Canvas) {
+80:         val b = bounds
+81:         val w = b.width().toFloat()
+82:         val h = b.height().toFloat()
+83:         if (w <= 0f || h <= 0f) return
+84:         canvas.save()
+85:         canvas.translate(b.left.toFloat(), b.top.toFloat())
+86:         canvas.scale(w / 24f, h / 24f)
+87: 
+88:         when (kind) {
+89:             0 -> { // Ghost
+90:                 path.reset()
+91:                 path.moveTo(6f, 19f)
+92:                 path.lineTo(6f, 10f)
+93:                 rect.set(6f, 4f, 18f, 16f)
+94:                 path.arcTo(rect, 180f, 180f, false)
+95:                 path.lineTo(18f, 19f)
+96:                 path.lineTo(15f, 17f)
+97:                 path.lineTo(12f, 19f)
+98:                 path.lineTo(9f, 17f)
+99:                 path.close()
+100:                 canvas.drawPath(path, stroke)
+101:                 canvas.drawCircle(9.8f, 10.5f, 1.15f, fill)
+102:                 canvas.drawCircle(14.2f, 10.5f, 1.15f, fill)
+103:             }
+104:             1 -> { // Spy
+105:                 rect.set(5f, 8f, 19f, 19f)
+106:                 canvas.drawRoundRect(rect, 4f, 4f, stroke)
+107:                 canvas.drawLine(12f, 8f, 12f, 5f, stroke)
+108:                 canvas.drawCircle(12f, 4f, 1f, fill)
+109:                 canvas.drawCircle(9.5f, 13f, 1.1f, fill)
+110:                 canvas.drawCircle(14.5f, 13f, 1.1f, fill)
+111:                 canvas.drawLine(9.5f, 16f, 14.5f, 16f, stroke)
+112:             }
+113:             2 -> { // Shield
+114:                 path.reset()
+115:                 path.moveTo(12f, 3.5f)
+116:                 path.lineTo(19f, 6.5f)
+117:                 path.lineTo(19f, 12f)
+118:                 path.quadTo(19f, 17.5f, 12f, 20.5f)
+119:                 path.quadTo(5f, 17.5f, 5f, 12f)
+120:                 path.lineTo(5f, 6.5f)
+121:                 path.close()
+122:                 canvas.drawPath(path, stroke)
+123:                 path.reset()
+124:                 path.moveTo(9f, 12f)
+125:                 path.lineTo(11.2f, 14.2f)
+126:                 path.lineTo(15.2f, 10f)
+127:                 canvas.drawPath(path, stroke)
+128:             }
+129:             3 -> { // Glass Touch
+130:                 canvas.drawCircle(12f, 12f, 8f, stroke)
+131:                 path.reset()
+132:                 path.moveTo(12f, 7f)
+133:                 path.quadTo(12f, 12f, 17f, 12f)
+134:                 path.quadTo(12f, 12f, 12f, 17f)
+135:                 path.quadTo(12f, 12f, 7f, 12f)
+136:                 path.quadTo(12f, 12f, 12f, 7f)
+137:                 canvas.drawPath(path, stroke)
+138:             }
+139:             4 -> { // Translit
+140:                 canvas.drawCircle(12f, 12f, 8.2f, stroke)
+141:                 rect.set(8.2f, 3.8f, 15.8f, 20.2f)
+142:                 canvas.drawOval(rect, stroke)
+143:                 canvas.drawLine(4f, 12f, 20f, 12f, stroke)
+144:             }
+145:             5 -> { // Release channel (megaphone)
+146:                 path.reset()
+147:                 path.moveTo(4.5f, 10f)
+148:                 path.lineTo(8.5f, 10f)
+149:                 path.lineTo(16.5f, 6f)
+150:                 path.lineTo(16.5f, 18f)
+151:                 path.lineTo(8.5f, 14f)
+152:                 path.lineTo(4.5f, 14f)
+153:                 path.close()
+154:                 canvas.drawPath(path, stroke)
+155:                 canvas.drawLine(8.5f, 14f, 9.8f, 19f, stroke)
+156:                 rect.set(17.5f, 9.5f, 20.5f, 14.5f)
+157:                 canvas.drawArc(rect, -60f, 120f, false, stroke)
+158:             }
+159:             else -> { // News channel (broadcast)
+160:                 canvas.drawCircle(12f, 12f, 1.8f, fill)
+161:                 rect.set(7.5f, 7.5f, 16.5f, 16.5f)
+162:                 canvas.drawArc(rect, -45f, 90f, false, stroke)
+163:                 canvas.drawArc(rect, 135f, 90f, false, stroke)
+164:                 rect.set(4f, 4f, 20f, 20f)
+165:                 canvas.drawArc(rect, -45f, 90f, false, stroke)
+166:                 canvas.drawArc(rect, 135f, 90f, false, stroke)
+167:             }
+168:         }
+169:         canvas.restore()
+170:     }
+171: 
+172:     override fun setAlpha(alpha: Int) {
+173:         stroke.alpha = alpha
+174:         fill.alpha = alpha
+175:     }
+176: 
+177:     override fun setColorFilter(colorFilter: ColorFilter?) {
+178:         stroke.colorFilter = colorFilter
+179:         fill.colorFilter = colorFilter
+180:     }
+--- UzbekTransliterator.kt ---
+1: package com.exteragram.messenger.obsidian
+2: 
+3: object UzbekTransliterator {
+4: 
+5:     private const val CYR_VOWELS = "ÐÐ•ÐÐ˜ÐžÐ£ÐŽÐ«Ð­Ð®Ð¯Ð°ÐµÑ‘Ð¸Ð¾ÑƒÑžÑ‹ÑÑŽÑ"
+6:     private const val CYR_VOWELS_AND_SIGNS = "ÐÐ•ÐÐ˜ÐžÐ£ÐŽÐ«Ð­Ð®Ð¯Ð°ÐµÑ‘Ð¸Ð¾ÑƒÑžÑ‹ÑÑŽÑÐªÐ¬ÑŠÑŒ"
+7:     private const val LAT_VOWELS = "AaEeIiOoUuÐŽÑž"
+8:     private const val APOSTROPHES = "'Ê¼Ê»â€˜â€™`â€²"
+9: 
+10:     private val O_UPPER_REGEX = Regex("O[$APOSTROPHES]")
+11:     private val O_LOWER_REGEX = Regex("o[$APOSTROPHES]")
+12:     private val G_UPPER_REGEX = Regex("G[$APOSTROPHES]")
+13:     private val G_LOWER_REGEX = Regex("g[$APOSTROPHES]")
+14: 
+15:     fun isCyrillic(text: String): Boolean {
+16:         var cyr = 0
+17:         var lat = 0
+18:         for (ch in text) {
+19:             if (ch in '\u0400'..'\u04FF') cyr++
+20:             else if (ch in 'A'..'Z' || ch in 'a'..'z') lat++
+21:         }
+22:         return cyr > lat
+23:     }
+24: 
+25:     fun toggle(text: String): String {
+26:         return if (isCyrillic(text)) cyrillicToLatin(text) else latinToCyrillic(text)
+27:     }
+28: 
+29:     fun cyrillicToLatin(text: String): String {
+30:         val sb = StringBuilder(text.length + 16)
+31:         var i = 0
+32:         while (i < text.length) {
+33:             val ch = text[i]
+34:             val prev = if (i > 0) text[i - 1] else ' '
+35:             val next = if (i + 1 < text.length) text[i + 1] else ' '
+36:             val isAllCaps = next.isUpperCase() || (prev.isUpperCase() && !next.isLetter())
+37:             val mapped = when (ch) {
+38:                 'Ð' -> "A"; 'Ð°' -> "a"
+39:                 'Ð‘' -> "B"; 'Ð±' -> "b"
+40:                 'Ð’' -> "V"; 'Ð²' -> "v"
+41:                 'Ð“' -> "G"; 'Ð³' -> "g"
+42:                 'Ð”' -> "D"; 'Ð´' -> "d"
+43:                 'Ð•' -> {
+44:                     val atWordStart = !prev.isLetter() || prev in CYR_VOWELS_AND_SIGNS
+45:                     if (atWordStart) (if (isAllCaps) "YE" else "Ye") else "E"
+46:                 }
+47:                 'Ðµ' -> {
+48:                     val atWordStart = !prev.isLetter() || prev in CYR_VOWELS_AND_SIGNS
+49:                     if (atWordStart) "ye" else "e"
+50:                 }
+51:                 'Ð' -> if (isAllCaps) "YO" else "Yo"
+52:                 'Ñ‘' -> "yo"
+53:                 'Ð–' -> "J"; 'Ð¶' -> "j"
+54:                 'Ð—' -> "Z"; 'Ð·' -> "z"
+55:                 'Ð˜' -> "I"; 'Ð¸' -> "i"
+56:                 'Ð™' -> "Y"; 'Ð¹' -> "y"
+57:                 'Ðš' -> "K"; 'Ðº' -> "k"
+58:                 'Ð›' -> "L"; 'Ð»' -> "l"
+59:                 'Ðœ' -> "M"; 'Ð¼' -> "m"
+60:                 'Ð' -> "N"; 'Ð½' -> "n"
+61:                 'Ðž' -> "O"; 'Ð¾' -> "o"
+62:                 'ÐŸ' -> "P"; 'Ð¿' -> "p"
+63:                 'Ð ' -> "R"; 'Ñ€' -> "r"
+64:                 'Ð¡' -> "S"; 'Ñ' -> "s"
+65:                 'Ð¢' -> "T"; 'Ñ‚' -> "t"
+66:                 'Ð£' -> "U"; 'Ñƒ' -> "u"
+67:                 'Ð¤' -> "F"; 'Ñ„' -> "f"
+68:                 'Ð¥' -> "X"; 'Ñ…' -> "x"
+69:                 'Ð¦' -> if (prev in CYR_VOWELS) (if (isAllCaps) "TS" else "Ts") else "S"
+70:                 'Ñ†' -> if (prev in CYR_VOWELS) "ts" else "s"
+71:                 'Ð§' -> if (isAllCaps) "CH" else "Ch"
+72:                 'Ñ‡' -> "ch"
+73:                 'Ð¨' -> if (isAllCaps) "SH" else "Sh"
+74:                 'Ñˆ' -> "sh"
+75:                 'Ð©' -> if (isAllCaps) "SH" else "Sh"
+76:                 'Ñ‰' -> "sh"
+77:                 'Ðª', 'ÑŠ' -> "Ê¼"
+78:                 'Ð«' -> "I"; 'Ñ‹' -> "i"
+79:                 'Ð¬', 'ÑŒ' -> ""
+80:                 'Ð­' -> "E"; 'Ñ' -> "e"
+81:                 'Ð®' -> if (isAllCaps) "YU" else "Yu"
+82:                 'ÑŽ' -> "yu"
+83:                 'Ð¯' -> if (isAllCaps) "YA" else "Ya"
+84:                 'Ñ' -> "ya"
+85:                 'ÐŽ' -> "OÊ»"; 'Ñž' -> "oÊ»"
+86:                 'Òš' -> "Q"; 'Ò›' -> "q"
+87:                 'Ò’' -> "GÊ»"; 'Ò“' -> "gÊ»"
+88:                 'Ò²' -> "H"; 'Ò³' -> "h"
+89:                 else -> ch.toString()
+90:             }
+91:             sb.append(mapped)
+92:             i++
+93:         }
+94:         return sb.toString()
+95:     }
+96: 
+97:     fun latinToCyrillic(text: String): String {
+98:         val normalized = text
+99:             .replace(O_UPPER_REGEX, "ÐŽ")
+100:             .replace(O_LOWER_REGEX, "Ñž")
+101:             .replace(G_UPPER_REGEX, "Ò’")
+102:             .replace(G_LOWER_REGEX, "Ò“")
+103:         val sb = StringBuilder(normalized.length)
+104:         var i = 0
+105:         while (i < normalized.length) {
+106:             val ch = normalized[i]
+107:             val prev = if (i > 0) normalized[i - 1] else ' '
+108:             val next = if (i + 1 < normalized.length) normalized[i + 1] else '\u0000'
+109:             val third = if (i + 2 < normalized.length) normalized[i + 2] else '\u0000'
+110: 
+111:             if ((ch == 's' || ch == 'S') && next in APOSTROPHES && (third == 'h' || third == 'H')) {
+112:                 sb.append(if (ch == 'S') 'Ð¡' else 'Ñ')
+113:                 sb.append(if (third == 'H') 'Ò²' else 'Ò³')
+114:                 i += 3
+115:                 continue
+116:             }
+117: 
+118:             val pair = "$ch$next"
+119:             val digraph = when (pair) {
+120:                 "SH", "Sh" -> "Ð¨"; "sh" -> "Ñˆ"
+121:                 "CH", "Ch" -> "Ð§"; "ch" -> "Ñ‡"
+122:                 "YO", "Yo" -> "Ð"; "yo" -> "Ñ‘"
+123:                 "YU", "Yu" -> "Ð®"; "yu" -> "ÑŽ"
+124:                 "YA", "Ya" -> "Ð¯"; "ya" -> "Ñ"
+125:                 "YE", "Ye" -> "Ð•"; "ye" -> "Ðµ"
+126:                 "TS", "Ts", "ts" -> {
+127:                     val rest = normalized.substring(i + 2).lowercase()
+128:                     val isLoanTs = rest.startsWith("iya") || rest.startsWith("iy") ||
+129:                         rest.startsWith("ey") || rest.startsWith("ent") ||
+130:                         rest.startsWith("ess") || rest.startsWith("ikl") ||
+131:                         (rest.startsWith("er") && prev in LAT_VOWELS)
+132:                     if (isLoanTs) (if (ch == 'T') "Ð¦" else "Ñ†") else null
+133:                 }
+134:                 else -> null
+135:             }
+136:             if (digraph != null) {
+137:                 sb.append(digraph)
+138:                 i += 2
+139:                 continue
+140:             }
+141:             val mapped = when (ch) {
+142:                 'A' -> "Ð"; 'a' -> "Ð°"
+143:                 'B' -> "Ð‘"; 'b' -> "Ð±"
+144:                 'D' -> "Ð”"; 'd' -> "Ð´"
+145:                 'E' -> if (!prev.isLetter() || prev in LAT_VOWELS) "Ð­" else "Ð•"
+146:                 'e' -> if (!prev.isLetter() || prev in LAT_VOWELS) "Ñ" else "Ðµ"
+147:                 'F' -> "Ð¤"; 'f' -> "Ñ„"
+148:                 'G' -> "Ð“"; 'g' -> "Ð³"
+149:                 'H' -> "Ò²"; 'h' -> "Ò³"
+150:                 'I' -> "Ð˜"; 'i' -> "Ð¸"
+151:                 'J' -> "Ð–"; 'j' -> "Ð¶"
+152:                 'K' -> "Ðš"; 'k' -> "Ðº"
+153:                 'L' -> "Ð›"; 'l' -> "Ð»"
+154:                 'M' -> "Ðœ"; 'm' -> "Ð¼"
+155:                 'N' -> "Ð"; 'n' -> "Ð½"
+156:                 'O' -> "Ðž"; 'o' -> "Ð¾"
+157:                 'P' -> "ÐŸ"; 'p' -> "Ð¿"
+158:                 'Q' -> "Òš"; 'q' -> "Ò›"
+159:                 'R' -> "Ð "; 'r' -> "Ñ€"
+160:                 'S' -> "Ð¡"; 's' -> "Ñ"
+161:                 'T' -> "Ð¢"; 't' -> "Ñ‚"
+162:                 'U' -> "Ð£"; 'u' -> "Ñƒ"
+163:                 'V' -> "Ð’"; 'v' -> "Ð²"
+164:                 'X' -> "Ð¥"; 'x' -> "Ñ…"
+165:                 'Y' -> "Ð™"; 'y' -> "Ð¹"
+166:                 'Z' -> "Ð—"; 'z' -> "Ð·"
+167:                 in APOSTROPHES -> "ÑŠ"
+168:                 else -> ch.toString()
+169:             }
+170:             sb.append(mapped)
+171:             i++
+172:         }
+173:         return sb.toString()
+174:     }
+175: }
+
+=== 4. EXTERAGRAM PARAMETRLARI (UZ + DEFAULT) ===
+TMessagesProj\src\main\res\values\extera.xml:5: This is the source code of exteraGram for Android.
+TMessagesProj\src\main\res\values\extera.xml:10: Copyright @exteraGram, 2022-2026
+TMessagesProj\src\main\res\values\extera.xml:15: <string name="ObsidianAppName" translatable="false">exteraGram</string>
+TMessagesProj\src\main\res\values\extera.xml:24: <string name="Developer">**%1$s** is a member of the **exteraGram** development team.</string>
+TMessagesProj\src\main\res\values\extera.xml:25: <string name="DeveloperCompact">Member of the **exteraGram** development team.</string>
+TMessagesProj\src\main\res\values\extera.xml:26: <string name="Supporter">**%1$s** supported the development of **exteraGram** and received an unique badge.</string>
+TMessagesProj\src\main\res\values\extera.xml:27: <string name="OfficialChannel">**%1$s** is the official resource of **exteraGram**.</string>
+TMessagesProj\src\main\res\values\extera.xml:860: <string name="SupportBannerTitle">Support exteraGram</string>
+TMessagesProj\src\main\res\values\extera.xml:877: <string name="SupporterOtherTitle">**%1$s** supports exteraGram</string>
+TMessagesProj\src\main\res\values\extera.xml:881: <string name="SupporterPerkBadgeInfo">A badge with your number next to your name, visible to everyone on exteraGram.</string>
+TMessagesProj\src\main\res\values\extera.xml:912: <string name="BoostyInfo">Actively support the **exteraGram** on **Boosty**.</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:4: This is the source code of exteraGram for Android.
+TMessagesProj\src\main\res\values-uz\extera.xml:9: Copyright @exteraGram, 2022-2026
+TMessagesProj\src\main\res\values-uz\extera.xml:13: <string name="Preferences">exteraGram parametrlari</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:35: <string name="WeatherLocationPermissionNo">Ob-havoni koʻrsatish uchun exteraGram sizning joylashuvingizni talab qiladi</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:403: <string name="PauseOnMinimizeInfo">Qurilma qulflanganda yoki exteraGram minimallashtirilganda media ijrosini toʻxtatadi.</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:430: <string name="ResetPreferences">**exteraGram** sozlanishlari tiklandi.</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:431: <string name="ResetPreferencesInfo">**Barcha** exteraGram sozlamalarini standart holatga qaytarishni xohlaysizmi?</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:448: <string name="BoostyInfo">**exteraGram** ni **Boosty** da faol qoʻllab-quvvatlang.</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:451: <string name="PluginsNotSupported">Plagin oʻrnatish faqat **exteraGram** ning **Toʻliq** versiyasida mavjud.</string>
+TMessagesProj\src\main\res\values-uz\extera.xml:592: <string name="LocalPremiumEmojiHint">Sizda **Telegram Premium** obunasi yoʻq, shuning uchun bu emojini faqat **exteraGram** foydalanuvchilari koʻra oladi.</string>
+
+=== 5. IKONKALAR + MAINPREFS + BUILD.YML ===
+TMessagesProj\appicons\icons.json
+TMessagesProj\appicons\README.md
+TMessagesProj\appicons\ataeshi\osu\ic_launcher_background.png
+TMessagesProj\appicons\ataeshi\osu\ic_launcher_foreground.png
+TMessagesProj\appicons\cIick_cIack\avatar\ic_launcher_background.webp
+TMessagesProj\appicons\cIick_cIack\avatar\ic_launcher_foreground.webp
+TMessagesProj\appicons\cIick_cIack\frog\ic_launcher_background.webp
+TMessagesProj\appicons\cIick_cIack\frog\ic_launcher_foreground.webp
+TMessagesProj\appicons\cIick_cIack\human\ic_launcher_background.webp
+TMessagesProj\appicons\cIick_cIack\human\ic_launcher_foreground.webp
+TMessagesProj\appicons\cIick_cIack\nasa\ic_launcher_background.webp
+TMessagesProj\appicons\cIick_cIack\nasa\ic_launcher_foreground.webp
+TMessagesProj\appicons\cIick_cIack\nasa\ic_launcher_monochrome.svg
+TMessagesProj\appicons\cIick_cIack\psychosis\ic_launcher_background.webp
+TMessagesProj\appicons\cIick_cIack\psychosis\ic_launcher_foreground.webp
+TMessagesProj\appicons\exteragram\amethyst\ic_launcher_background.webp
+TMessagesProj\appicons\exteragram\amethyst\ic_launcher_foreground.webp
+TMessagesProj\appicons\exteragram\aurora\ic_launcher_background.webp
+TMessagesProj\appicons\exteragram\aurora\ic_launcher_foreground.webp
+TMessagesProj\appicons\exteragram\beta\ic_launcher_background.webp
+TMessagesProj\appicons\exteragram\beta\ic_launcher_foreground.webp
+TMessagesProj\appicons\exteragram\cyberpunk\ic_launcher_foreground.webp
+TMessagesProj\appicons\exteragram\default\ic_launcher_foreground.png
+TMessagesProj\appicons\exteragram\editor\ic_launcher_background.webp
+TMessagesProj\appicons\exteragram\editor\ic_launcher_foreground.webp
+--- TMessagesProj\src\main\java\com\exteragram\messenger\preferences\MainPreferencesActivity.kt ---
+3: This is the source code of exteraGram for Android.
+8: Copyright @exteraGram, 2022-2026
+15: package com.exteragram.messenger.preferences
+20: import com.exteragram.messenger.plugins.PluginsController
+21: import com.exteragram.messenger.plugins.ui.PluginsActivity
+22: import com.exteragram.messenger.preferences.appearance.AppearancePreferencesActivity
+23: import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity
+24: import com.exteragram.messenger.preferences.components.HeaderSettingsCell
+25: import com.exteragram.messenger.useSystemIconShape
+26: import com.exteragram.messenger.utils.addIf
+27: import com.exteragram.messenger.utils.system.VibratorUtils
+41: HEADER_CELL,
+57: private lateinit var headerSettingsCell: HeaderSettingsCell
+63: headerSettingsCell = HeaderSettingsCell(context)
+65: if (parentLayout?.isRightLayout == true) actionBar.setBackButtonImage(R.drawable.ic_ab_close)
+70: items.add(UItem.asCustomShadow(headerSettingsCell, 198).setId(PreferenceItem.HEADER_CELL.id))
+72: items.add(UItem.asHeader("Obsidian"))
+73: items.add(uButton(PreferenceItem.OBSIDIAN_CATEGORY, "Obsidian Sozlamalari", R.drawable.msg_secret, showDivider = false, linkAlias = "obsidian"))
+76: items.add(UItem.asHeader(getString(R.string.Categories)))
+77: items.add(uButton(PreferenceItem.GENERAL_CATEGORY, getString(R.string.General), R.drawable.msg_media, linkAlias = "general"))
+78: items.add(uButton(PreferenceItem.APPEARANCE_CATEGORY, getString(R.string.Appearance), R.drawable.msg_theme, linkAlias = "appearance"))
+79: items.add(uButton(PreferenceItem.CHATS_CATEGORY, getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, linkAlias = "chats"))
+80: items.addIf(PluginsController.isPluginEngineSupported(), uButton(PreferenceItem.PLUGINS_CATEGORY, getString(R.string.Plugins), R.drawable.msg_plugins, linkAlias = "plugins"))
+81: items.add(uButton(PreferenceItem.OTHER_CATEGORY, getString(R.string.LocalOther), R.drawable.msg_fave, showDivider = false, linkAlias = "other"))
+89: PreferenceItem.HEADER_CELL -> if (!BuildVars.PM_BUILD) (parentActivity as? LaunchActivity)?.checkAppUpdate(true)
+--- build.yml ---
+47:       - name: Setup Python 3.11
+48:         uses: actions/setup-python@v5
+50:           python-version: '3.11'
+57:       - name: Generate Obsidian app icons
+62:           ./gradlew :TMessagesProj:generateAppIcons --stacktrace
+
+=== 6. CHATACTIVITY 3-NUQTA (headerItem) ===
+2917: if (headerItem == null || inPreviewMode || isInsideContainer || parentChatActivity != null || !(fragmentView instanceof FrameLayout)) {
+4729: headerItem = menu.addItem(chat_menu_options, otherIcon, themeDelegate);
+4929: headerItem = menu.addItem(chat_menu_options, otherIcon, themeDelegate);
+9486: if (headerItem == null) {
+10544: if (headerItem == null || !(headerItem.getLayoutParams() instanceof LinearLayout.LayoutParams)) return;
+10557: if (headerItem == null || topicsPanel == null) return;
+21306: if (headerItem == null || currentUser == null || currentEncryptedChat != null || !currentUser.bot) {
+47941: if (headerItem == null || chatMode == MODE_SAVED) return;

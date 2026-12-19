@@ -189,6 +189,11 @@ object ObsidianConfig {
         get() = prefs.getBoolean("uzbek_translit", true)
         set(v) = prefs.edit().putBoolean("uzbek_translit", v).apply()
 
+    // 0: O'chiq, 1: Lotin -> Kirill, 2: Kirill -> Lotin, 3: Yangi alifbo (ö, ğ, ş, ç)
+    var uzbekTranslitMode: Int
+        get() = prefs.getInt("uzbek_translit_mode", 0)
+        set(v) = prefs.edit().putInt("uzbek_translit_mode", v).apply()
+
     // --- Ghost Mode (5/5) ---
     var ghostModeEnabled: Boolean
         get() = prefs.getBoolean("ghost_mode", false)
