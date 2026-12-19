@@ -952,6 +952,7 @@ public class ActionBarPopupWindow extends PopupWindow {
         try {
             super.showAsDropDown(anchor, xoff, yoff);
             registerListener(anchor);
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onPopupShow(getContentView(), false, false);
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1127,6 +1128,7 @@ public class ActionBarPopupWindow extends PopupWindow {
     public void showAtLocation(View parent, int gravity, int x, int y) {
         super.showAtLocation(parent, gravity, x, y);
         unregisterListener();
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onPopupShow(getContentView(), false, false);
     }
 
     @Override

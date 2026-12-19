@@ -1547,6 +1547,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         predictiveBackBackgroundDrawable = null;
         springRouteBackgroundDrawable = null;
         setInnerTranslationX(0);
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onSlideAnimationEnd(backAnimation);
     }
 
     private void prepareForMoving() {
@@ -1605,6 +1606,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
             springRouteYRatio = 0f;
             springRouteBackgroundDrawable = PredictiveBackAnimationHelper.getTransitionBackground(fragmentsStack, getLastFragment());
         }
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onBackStart(this);
     }
 
     @Override
@@ -1838,6 +1840,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
 
     public void onBackProgress(float t, float touchY) {
         if (!predictiveInput) return;
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onBackProgress(t);
         applyPredictiveBackProgress(t, touchY, true);
     }
 
@@ -1886,6 +1889,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
 
         if (predictiveBackInProgress && predictiveBackHasProgress) {
             animatePredictiveBackEndAnimation(backAnimation);
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onBackEnd(this, backAnimation);
             return;
         }
 
@@ -1925,6 +1929,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
 
             animationInProgress = true;
             layoutToIgnore = containerViewBack;
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onBackEnd(this, backAnimation);
             return;
         }
 
@@ -2001,6 +2006,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         animationInProgress = true;
         layoutToIgnore = containerViewBack;
         animatorSet.start();
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onBackEnd(this, backAnimation);
     }
 
     private void animatePredictiveBackEndAnimation(boolean backAnimation) {
@@ -3022,6 +3028,9 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
             fragment.onTransitionAnimationEnd(true, false);
             fragment.onBecomeFullyVisible();
         }
+        if (!preview && !forceWithoutAnimation) {
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onTransition(getLastFragment(), false);
+        }
         return true;
     }
 
@@ -3491,6 +3500,9 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 currentFragment.onTransitionAnimationEnd(false, true);
                 previousFragment.onTransitionAnimationEnd(true, true);
                 previousFragment.onBecomeFullyVisible();
+            }
+            if (animated && !forceNoAnimation) {
+                com.exteragram.messenger.obsidian.GlassTouchEngine.onTransition(previousFragment, true);
             }
         } else {
             if (useAlphaAnimations && !forceNoAnimation) {

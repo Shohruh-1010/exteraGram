@@ -912,6 +912,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             if (viewPager.getCurrentPosition() != startPosition) {
                 if (invoked) {
                     viewPager.scrollToPosition(startPosition);
+                    com.exteragram.messenger.obsidian.GlassTouchEngine.onTabsBack(viewPager);
                 }
                 return false;
             }
@@ -1008,6 +1009,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         for (int a = 0; a < tabs.length; a++) {
             GlassTabView tab = tabs[a];
             tab.setSelected(indexToPosition(a) == position, animated);
+        }
+        if (viewPager != null) {
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onTabSelected(viewPager, position, viewPager.getCurrentPosition(), viewPager.isTouch(), animated);
         }
     }
 

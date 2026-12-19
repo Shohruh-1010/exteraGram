@@ -7072,6 +7072,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         viewPages[a].layoutManager.scrollToPositionWithOffset(viewPages[a].dialogsType == DIALOGS_TYPE_DEFAULT && hasHiddenArchive() && viewPages[a].archivePullViewState == ARCHIVE_ITEM_STATE_HIDDEN ? 1 : 0, (int) scrollYOffset);
         checkListLoad(viewPages[a]);
         updateFloatingButtonVisibility(animated);
+        if (animated) {
+            com.exteragram.messenger.obsidian.GlassTouchEngine.onFolderSwitch(viewPages[a]);
+        }
     }
 
     private boolean areFilterTabsSame(ArrayList<MessagesController.DialogFilter> filters) {

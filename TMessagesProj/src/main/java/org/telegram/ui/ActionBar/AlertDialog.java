@@ -398,6 +398,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
         }
         shownAt = System.currentTimeMillis();
         SensitiveRequestConfirmation.onDialogShown(this);
+        com.exteragram.messenger.obsidian.GlassTouchEngine.onPopupShow(containerView, true, fullscreenContainerView != null);
     }
 
     public void setCancelDialog(boolean enable) {
