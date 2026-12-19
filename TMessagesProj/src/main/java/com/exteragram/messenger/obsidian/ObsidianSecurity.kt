@@ -118,7 +118,15 @@ object ObsidianSecurity {
             return false
         }
         val fname = try {
-            message.documentName ?: message.fileName ?: ""
+            val docAttr = message.messageOwner?.media?.document?.attributes
+                ?.filterIsInstance<org.telegram.tgnet.TLRPC.TL_documentAttributeFilename>()
+                ?.firstOrNull { !it.file_name.isNullOrEmpty() }
+                ?.file_name
+            when {
+                !docAttr.isNullOrEmpty() -> docAttr
+                !message.documentName.isNullOrEmpty() -> message.documentName
+                else -> message.fileName ?: ""
+            }
         } catch (_: Throwable) {
             ""
         }
@@ -154,7 +162,7 @@ object ObsidianSecurity {
                 action == "android.intent.action.INSTALL_PACKAGE"
         if (!isApk) return false
 
-        val recent = (SystemClock.uptimeMillis() - lastApkTimeMs) < 3000L
+        val recent = (SystemClock.uptimeMillis() - lastApkTimeMs) < 15000L
         var fname = if (recent && lastApkName.isNotEmpty()) lastApkName else ""
         var scan = if (recent) lastApkScan else null
 

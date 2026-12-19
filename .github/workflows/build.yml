@@ -24,6 +24,16 @@ jobs:
           submodules: recursive
           fetch-depth: 1
 
+      - name: Ensure tgcalls submodule
+        run: |
+          git submodule status TMessagesProj/jni/tgcalls || true
+          if [ ! -f "TMessagesProj/jni/tgcalls/tgcalls/group/AudioStreamingPart.cpp" ]; then
+            echo "::warning::AudioStreamingPart.cpp topilmadi, tgcalls qayta yuklanmoqda..."
+            git submodule sync --recursive
+            git submodule update --init --force --recursive TMessagesProj/jni/tgcalls
+          fi
+          ls -la TMessagesProj/jni/tgcalls/tgcalls/group/AudioStreamingPart.cpp
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
